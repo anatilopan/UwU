@@ -3,24 +3,26 @@
 # Safe to re-run: correct links are left alone, anything else in the way
 # is moved to <name>.bak.<timestamp> first.
 #
-# Optional steps (user-level, no sudo):
+# Optional steps:
 #   --fonts     download the Nerd Fonts the terminal and prompt use
 #   --flatpaks  install the apps listed in flatpaks.txt from Flathub
 #   --kde       copy the KDE Plasma settings in kde/home/ into the home directory
+#   --aur       Arch only: install paru (if missing) and the packages in aur.txt
 #   --all       all of the above
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 stamp="$(date +%Y%m%d-%H%M%S)"
 
-do_fonts=0 do_flatpaks=0 do_kde=0
+do_fonts=0 do_flatpaks=0 do_kde=0 do_aur=0
 for arg in "$@"; do
     case $arg in
         --fonts)    do_fonts=1 ;;
         --flatpaks) do_flatpaks=1 ;;
         --kde)      do_kde=1 ;;
-        --all)      do_fonts=1 do_flatpaks=1 do_kde=1 ;;
-        -h|--help)  sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        --aur)      do_aur=1 ;;
+        --all)      do_fonts=1 do_flatpaks=1 do_kde=1 do_aur=1 ;;
+        -h|--help)  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "install.sh: unknown option '$arg' (try --help)" >&2; exit 1 ;;
     esac
 done
@@ -45,6 +47,12 @@ links=(
     "neovim_lua"            "$HOME/.config/nvim/lua"
     "joe_omp.json"          "$HOME/.config/oh-my-posh/joe_omp.json"
     "btop/btop.conf"        "$HOME/.config/btop/btop.conf"
+    # niri desktop
+    "niri/config.kdl"       "$HOME/.config/niri/config.kdl"
+    "waybar"                "$HOME/.config/waybar"
+    "fuzzel/fuzzel.ini"     "$HOME/.config/fuzzel/fuzzel.ini"
+    "mako/config"           "$HOME/.config/mako/config"
+    "swaylock/config"       "$HOME/.config/swaylock/config"
 )
 
 link() {
@@ -101,6 +109,8 @@ pkg_for() {
         tree-sitter:*)                   ;;
         wl-copy:*)                       echo wl-clipboard ;;
         fc-list:*)                       echo fontconfig ;;
+        wpctl:*)                         echo wireplumber ;;
+        oh-my-posh:pacman)               ;;
         oh-my-posh:*|pyenv:*)            ;;
         *)                               echo "$1" ;;
     esac
@@ -109,7 +119,8 @@ pkg_for() {
 # Install instructions for tools that are not in the distro repositories
 hint() {
     case $1 in
-        oh-my-posh)  echo "curl -s https://ohmyposh.dev/install.sh | bash -s" ;;
+        oh-my-posh)  [[ $pm == pacman ]] && echo "./install.sh --aur   # oh-my-posh-bin" \
+                         || echo "curl -s https://ohmyposh.dev/install.sh | bash -s" ;;
         pyenv)       echo "curl -fsSL https://pyenv.run | bash" ;;
         tree-sitter) echo "cargo install --locked tree-sitter-cli" ;;
     esac
@@ -119,6 +130,8 @@ hint() {
 if [[ -n ${WAYLAND_DISPLAY:-} ]]; then clip=wl-copy; else clip=xclip; fi
 
 tools=(oh-my-posh fzf zoxide bat eza fd tldr nvim tree-sitter gcc pyenv git curl "$clip" fc-list)
+# niri desktop: compositor, bar, launcher, notifications, lock/idle, wallpaper, X11 apps
+tools+=(niri waybar fuzzel mako swaylock swayidle swaybg xwayland-satellite brightnessctl wpctl)
 
 echo
 echo "Tools (package manager: ${pm:-unknown}):"
@@ -179,6 +192,26 @@ for font in "${nerd_fonts[@]}"; do
 done
 [[ -n ${fonts_added:-} ]] && fc-cache -f "$HOME/.local/share/fonts"
 
+# --- AUR (Arch) ---------------------------------------------------------------
+
+if (( do_aur )); then
+    echo
+    echo "AUR:"
+    if [[ $pm != pacman ]]; then
+        echo "  skip    not an Arch system"
+    else
+        if ! command -v paru &>/dev/null; then
+            sudo pacman -S --needed --noconfirm base-devel git
+            build="$(mktemp -d)"
+            git clone --depth 1 https://aur.archlinux.org/paru-bin.git "$build/paru-bin"
+            (cd "$build/paru-bin" && makepkg -si --noconfirm)
+            rm -rf "$build"
+        fi
+        mapfile -t aur_pkgs < <(grep -v '^\s*\(#\|$\)' "$repo/aur.txt")
+        paru -S --needed "${aur_pkgs[@]}"
+    fi
+fi
+
 # --- Flatpaks ----------------------------------------------------------------
 
 if (( do_flatpaks )); then
@@ -216,4 +249,4 @@ fi
 
 echo
 echo "Open a new terminal (or run: reload) to use the new config."
-(( do_fonts && do_flatpaks && do_kde )) || echo "Optional steps: ./install.sh --fonts --flatpaks --kde (or --all)"
+(( do_fonts && do_flatpaks && do_kde )) || echo "Optional steps: ./install.sh --fonts --flatpaks --kde --aur (or --all)"

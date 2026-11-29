@@ -1,0 +1,4 @@
+# AUR packages, installed by ./install.sh --aur on Arch (with paru)
+oh-my-posh-bin
+jetbrains-toolbox
+teamviewer

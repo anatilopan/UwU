@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `niri/config.kdl`: niri config (KDE layouts, flat mouse, tablet on `DP-3`, KDE-like shortcuts, waybar/mako/swaybg/swayidle/polkit at startup, rounded corners, Catppuccin focus ring), validated with `niri validate`;
+- `waybar/`: bar with niri workspaces, window title, clock, keyboard layout, volume, network, battery, tray;
+- `fuzzel/fuzzel.ini`, `mako/config`, `swaylock/config`: launcher, notifications and lock screen in Catppuccin Mocha;
+- `install.sh`: links for the niri desktop configs, checks for its tools; `--aur` installs `paru` and the packages in `aur.txt` on Arch;
+- `aur.txt`: oh-my-posh-bin, jetbrains-toolbox, teamviewer;
+- `README.md`: niri section with key table, Arch install notes;
 - `install.sh`: detects the package manager (dnf, apt, pacman, zypper) and prints the install command with that distro's package names; install hints for tools no distro packages (oh-my-posh, pyenv, tree-sitter on apt/zypper, cargo);
 - `install.sh`: links `bat`/`fd` to Debian's `batcat`/`fdfind` in `~/.local/bin`; warns when Neovim is older than 0.12; checks `git`, `curl`, the clipboard tool and `fontconfig`;
 - `install.sh --fonts`: downloads the FiraMono and GeistMono Nerd Fonts into `~/.local/share/fonts` when missing (presence is always reported);

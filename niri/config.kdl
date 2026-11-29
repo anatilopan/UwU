@@ -1,0 +1,227 @@
+// niri config, linked to ~/.config/niri/config.kdl
+// Reference: https://yalter.github.io/niri/Configuration:-Introduction
+// Check after editing: niri validate   (niri reloads the file on save)
+// Colours: Catppuccin Mocha, like Neovim, waybar, fuzzel, mako and swaylock.
+
+input {
+    keyboard {
+        // Same layouts as KDE; Mod+Alt+K cycles them
+        xkb {
+            layout "us,jp,ro"
+            variant ",,std"
+        }
+        numlock
+    }
+
+    touchpad {
+        tap
+        dwt                     // ignore the touchpad while typing
+    }
+
+    mouse {
+        accel-profile "flat"    // as in KDE: no pointer acceleration
+    }
+
+    tablet {
+        map-to-output "DP-3"    // Wacom pen drives the external monitor only
+    }
+
+    // Focus follows the pointer, but never scrolls the view on its own
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+// Monitors: run `niri msg outputs` for names and modes, then e.g.
+// output "DP-3" {
+//     mode "2560x1440@59.951"
+//     scale 1
+//     position x=0 y=0
+// }
+
+layout {
+    gaps 12
+    center-focused-column "never"
+
+    // Mod+R cycles through these widths
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        width 2
+        active-color "#cba6f7"
+        inactive-color "#45475a"
+    }
+
+    border {
+        off
+    }
+
+    shadow {
+        on
+    }
+}
+
+// --- Started with the session -------------------------------------------------
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+// Wallpaper from KDE, plain background colour if the file isn't there
+spawn-sh-at-startup "w=\"$HOME/Pictures/wallhaven-4lym6l.jpg\"; if [ -f \"$w\" ]; then exec swaybg -m fill -i \"$w\"; else exec swaybg -c '#1e1e2e'; fi"
+// Lock after 10 min idle, screens off after 15, lock before suspend
+spawn-sh-at-startup "swayidle -w timeout 600 'swaylock -f' timeout 900 'niri msg action power-off-monitors' before-sleep 'swaylock -f'"
+// Password prompts for apps that need admin rights (comes with Plasma)
+spawn-sh-at-startup "systemctl --user start plasma-polkit-agent.service"
+
+prefer-no-csd                   // ask apps to drop their own title bars
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+hotkey-overlay {
+    skip-at-startup             // Mod+Shift+/ shows the shortcut list
+}
+
+// --- Window rules -------------------------------------------------------------
+window-rule {
+    geometry-corner-radius 8
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// --- Key bindings -------------------------------------------------------------
+// Mod is Super (the Windows key). KDE shortcuts kept where niri has an equivalent.
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Apps
+    Ctrl+Alt+T hotkey-overlay-title="Terminal: konsole" { spawn "konsole"; }
+    Mod+Return hotkey-overlay-title="Terminal: konsole" { spawn "konsole"; }
+    Mod+Space  hotkey-overlay-title="App launcher: fuzzel" { spawn "fuzzel"; }
+    Mod+D      hotkey-overlay-title="App launcher: fuzzel" { spawn "fuzzel"; }
+    Alt+Space  { spawn "fuzzel"; }
+    Mod+E      hotkey-overlay-title="Files: dolphin" { spawn "dolphin"; }
+    Mod+L      hotkey-overlay-title="Lock screen" { spawn "swaylock"; }
+
+    // Keyboard layout (KDE: Meta+Alt+K)
+    Mod+Alt+K { switch-layout "next"; }
+
+    // Volume, mic, brightness (also on the lock screen)
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 1.0"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+
+    // Overview of all workspaces (KDE: Meta+W)
+    Mod+W repeat=false { toggle-overview; }
+    Mod+O repeat=false { toggle-overview; }
+
+    // Close
+    Mod+Q { close-window; }
+    Alt+F4 { close-window; }
+
+    // Focus: left/right moves along the strip of columns,
+    // up/down moves within a column, then on to the next workspace
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up    { focus-window-or-workspace-up; }
+    Mod+Down  { focus-window-or-workspace-down; }
+    Mod+Home  { focus-column-first; }
+    Mod+End   { focus-column-last; }
+
+    // Move the focused column/window
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+Up    { move-window-up-or-to-workspace-up; }
+    Mod+Ctrl+Down  { move-window-down-or-to-workspace-down; }
+    Mod+Ctrl+Home  { move-column-to-first; }
+    Mod+Ctrl+End   { move-column-to-last; }
+
+    // Monitors (KDE: Meta+Shift+Left/Right sends the window to the other screen)
+    Mod+Shift+Left       { move-column-to-monitor-left; }
+    Mod+Shift+Right      { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+Left  { focus-monitor-left; }
+    Mod+Shift+Ctrl+Right { focus-monitor-right; }
+
+    // Workspaces (vertical, created as needed)
+    Mod+Page_Down      { focus-workspace-down; }
+    Mod+Page_Up        { focus-workspace-up; }
+    Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
+    Mod+Shift+Page_Down { move-workspace-down; }
+    Mod+Shift+Page_Up   { move-workspace-up; }
+
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+    Mod+WheelScrollRight { focus-column-right; }
+    Mod+WheelScrollLeft  { focus-column-left; }
+    Mod+Shift+WheelScrollDown { focus-column-right; }
+    Mod+Shift+WheelScrollUp   { focus-column-left; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+    // KDE: Ctrl+F1..F4 switch desktops
+    Ctrl+F1 { focus-workspace 1; }
+    Ctrl+F2 { focus-workspace 2; }
+    Ctrl+F3 { focus-workspace 3; }
+    Ctrl+F4 { focus-workspace 4; }
+
+    // Columns: stack windows, widths, tabs
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Comma  { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+    Mod+T      { toggle-column-tabbed-display; }
+
+    Mod+R       { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R  { reset-window-height; }
+    Mod+F       { maximize-column; }
+    Mod+Shift+Up { maximize-column; }   // KDE: Meta+Shift+Up maximizes
+    Mod+Shift+F { fullscreen-window; }
+    Mod+Ctrl+F  { expand-column-to-available-width; }
+    Mod+C       { center-column; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+    // Floating windows
+    Mod+V       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+    // Screenshots: Print opens the area picker (Space toggles the pointer, Enter saves + copies)
+    Print      { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print  { screenshot-window; }
+
+    // Escape hatch for apps that grab all keys (remote desktop, VMs)
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // Session
+    Ctrl+Alt+Delete { quit; }
+    Mod+Shift+E     { quit; }
+    Mod+Shift+P     { power-off-monitors; }
+}

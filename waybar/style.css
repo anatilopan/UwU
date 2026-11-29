@@ -1,0 +1,43 @@
+/* Catppuccin Mocha, like Neovim and the rest of the niri setup */
+@define-color base     #1e1e2e;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color text     #cdd6f4;
+@define-color subtext  #a6adc8;
+@define-color mauve    #cba6f7;
+@define-color peach    #fab387;
+@define-color red      #f38ba8;
+
+* {
+    font-family: "FiraMono Nerd Font", monospace;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: alpha(@base, 0.9);
+    color: @text;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: @subtext;
+    border-radius: 6px;
+}
+#workspaces button.active {
+    color: @base;
+    background: @mauve;
+}
+#workspaces button:hover {
+    background: @surface1;
+}
+
+#window, #clock, #language, #pulseaudio, #network, #battery, #tray {
+    padding: 0 10px;
+}
+#window { color: @subtext; }
+#clock  { font-weight: bold; }
+
+#pulseaudio.muted, #network.disconnected { color: @subtext; }
+#battery.warning:not(.charging)  { color: @peach; }
+#battery.critical:not(.charging) { color: @red; }
