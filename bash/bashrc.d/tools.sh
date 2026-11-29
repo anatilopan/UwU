@@ -18,3 +18,12 @@ if command -v eza &>/dev/null; then
 else
     alias ll='ls -lah'
 fi
+
+# --- Clipboard: `cmd | c` copies, `v` pastes; wl-clipboard on Wayland, xclip on X11 ---
+if [[ -n $WAYLAND_DISPLAY ]] && command -v wl-copy &>/dev/null; then
+    alias c='wl-copy'
+    alias v='wl-paste'
+elif command -v xclip &>/dev/null; then
+    alias c='xclip -sel clip'
+    alias v='xclip -o -sel clip'
+fi

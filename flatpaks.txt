@@ -1,0 +1,26 @@
+# Flatpak apps (from Flathub), restored by ./install.sh --flatpaks
+# Regenerate with ./snapshot.sh
+com.anydesk.Anydesk
+com.github.IsmaelMartinez.teams_for_linux
+com.github.libresprite.LibreSprite
+com.github.tchx84.Flatseal
+com.github.vikdevelop.timer
+com.google.Chrome
+com.jgraph.drawio.desktop
+com.microsoft.Edge
+com.orama_interactive.Pixelorama
+com.protonvpn.www
+com.yubico.yubioath
+io.dbeaver.DBeaverCommunity
+io.httpie.Httpie
+io.seamly.seamly2d
+md.obsidian.Obsidian
+me.sergiotarxz.JapaChar
+net.thunderbird.Thunderbird
+net.zdechov.app.vCardStudio
+org.freecad.FreeCAD
+org.gimp.GIMP
+org.kde.krdc
+org.kde.ktimetracker
+org.libreoffice.LibreOffice
+org.videolan.VLC

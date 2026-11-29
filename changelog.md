@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `install.sh`: detects the package manager (dnf, apt, pacman, zypper) and prints the install command with that distro's package names; install hints for tools no distro packages (oh-my-posh, pyenv, tree-sitter on apt/zypper, cargo);
+- `install.sh`: links `bat`/`fd` to Debian's `batcat`/`fdfind` in `~/.local/bin`; warns when Neovim is older than 0.12; checks `git`, `curl`, the clipboard tool and `fontconfig`;
+- `install.sh --fonts`: downloads the FiraMono and GeistMono Nerd Fonts into `~/.local/share/fonts` when missing (presence is always reported);
+- `install.sh --flatpaks`: installs the apps in `flatpaks.txt` from Flathub; `--kde`: copies `kde/home/` into the home directory (with backups); `--all`, `--help`;
+- `snapshot.sh`: saves the Flatpak app list to `flatpaks.txt` and selected KDE Plasma settings (global shortcuts, kwin without per-screen tiling, colours/fonts, input, keyboard layouts, Konsole profile) to `kde/home/`;
+- `flatpaks.txt`, `kde/home/`: first snapshot;
+- `btop/btop.conf`: btop settings, linked to `~/.config/btop/btop.conf`;
+- `install.sh`: links `joe_omp.json` to `~/.config/oh-my-posh/joe_omp.json`;
+- `neovim_lua/plugins/lsp-config.lua`: mason-tool-installer, installs `stylua` on first start;
+- `bashrc.d/tools.sh`: clipboard aliases `c`/`v` using `wl-copy`/`wl-paste` on Wayland, `xclip` on X11;
+- `README.md`: moving-to-a-new-system checklist (files that must be carried over by hand);
 - `nvim-keymaps/`: searchable HTML reference of every Neovim mapping (mine, plugins, defaults) in the maw style; `generate.lua` collects them from the live config into `keymaps.js`; maw fonts with their OFL licences;
 - `install.sh`: links all configs into the home directory (backing up what is in the way), creates a local `aliases.sh`, lists missing tools with the `dnf install` command;
 - `bash/inputrc`: case-insensitive Tab completion, `-`/`_` treated alike, matches listed on the first Tab, coloured matches;
@@ -29,6 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `bashrc`: oh-my-posh config loaded from `~/.config/oh-my-posh/joe_omp.json`, so the repo can live anywhere;
+- `README.md`: setup for any distro, optional install steps, `snapshot.sh`, Mason tools installed automatically;
 - `neovim_lua/plugins/lsp-config.lua`, `telescope.lua`, `neo-tree.lua`: `desc` on every mapping;
 - `neovim_lua/plugins/treesitter.lua`: moved to the nvim-treesitter `main` branch API (the `nvim-treesitter.configs` module no longer exists); highlighting and indentation enabled per buffer, missing parsers installed on demand; `bash` and `json` parsers added;
 - `neovim_lua/plugins/lsp-config.lua`: `require("lspconfig").x.setup()` replaced by `vim.lsp.config("*")` with mason-lspconfig enabling installed servers; `vim.diagnostic.goto_prev/next` replaced by `vim.diagnostic.jump`;
@@ -45,5 +58,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- `bashrc.d/aliases.sh` (untracked): `xclip`-only clipboard aliases, now in `tools.sh`; hardcoded `/home/joe` replaced by `$HOME`;
 - `neovim_lua/plugins/lsp-config.lua`: `gr` (references), which delayed Neovim's built-in `grr`/`grn`/`gra`/`gri`/`grt`; use `grr` instead;
 - `bashrc.d/aliases.sh`: duplicate clipboard aliases `cs` and `vs`

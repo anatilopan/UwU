@@ -2,13 +2,15 @@
 
 ## OhMyPosh
 
-joe_omp.json -> version 0.8
+`joe_omp.json` (config format version 3), linked to `~/.config/oh-my-posh/joe_omp.json`.
+Needs a Nerd Font (`./install.sh --fonts`).
 
 ## Nvim
 
 `neovim_init.lua` + `neovim_lua/` (lazy.nvim). Needs Neovim 0.12+, `tree-sitter-cli` and a C
-compiler for the treesitter parsers. Language servers (lua_ls, pyright, marksman, jsonls) come
-from Mason: `:MasonInstall lua-language-server pyright marksman json-lsp stylua`.
+compiler for the treesitter parsers. Language servers (lua_ls, pyright, marksman, jsonls) and
+`stylua` are installed by Mason on first start; plugins always track their latest versions
+(`lazy-lock.json` is deliberately not kept).
 
 ### Keymap reference
 
@@ -29,12 +31,14 @@ Fonts: Andada Pro, Source Sans 3, Source Code Pro (SIL OFL, licences in `nvim-ke
 ## Setup
 
 ```bash
-./install.sh
+./install.sh            # links + tool report
+./install.sh --all      # also --fonts, --flatpaks, --kde
 ```
 
 Links everything below into the home directory (existing files are moved to
 `<name>.bak.<timestamp>`), creates an empty local `aliases.sh` if missing, and
-lists missing tools with the `dnf install` command for them. Safe to re-run.
+lists missing tools with the install command for the detected package manager
+(dnf, apt, pacman, zypper). Safe to re-run.
 
 | Repo | Linked to |
 |---|---|
@@ -44,12 +48,37 @@ lists missing tools with the `dnf install` command for them. Safe to re-run.
 | `git/gitconfig` | `~/.gitconfig` |
 | `neovim_init.lua` | `~/.config/nvim/init.lua` |
 | `neovim_lua/` | `~/.config/nvim/lua` |
+| `joe_omp.json` | `~/.config/oh-my-posh/joe_omp.json` |
+| `btop/btop.conf` | `~/.config/btop/btop.conf` |
 
-Tools: `oh-my-posh`, `fzf`, `zoxide`, `bat`, `eza`, `fd-find`, `tealdeer`, `neovim`, `tree-sitter-cli`, `gcc`, `pyenv`, cargo
+Tools: `oh-my-posh`, `fzf`, `zoxide`, `bat`, `eza`, `fd`, `tealdeer`, `neovim` (0.12+),
+`tree-sitter-cli`, `gcc`, `pyenv`, cargo, `wl-clipboard` (Wayland) or `xclip` (X11).
+On Debian/Ubuntu, `batcat`/`fdfind` get `bat`/`fd` links in `~/.local/bin`.
 
-```bash
-sudo dnf install fzf zoxide bat eza fd-find tealdeer neovim tree-sitter-cli gcc && tldr --update
-```
+Optional steps:
+
+- `--fonts`: FiraMono and GeistMono Nerd Fonts into `~/.local/share/fonts` (Konsole uses FiraMono)
+- `--flatpaks`: apps from `flatpaks.txt`, installed per user from Flathub
+- `--kde`: KDE Plasma settings from `kde/home/`, **copied** (KDE rewrites its files and would
+  replace a symlink); log out and back in afterwards
+
+### Snapshot
+
+`./snapshot.sh` goes the other way: it refreshes `flatpaks.txt` and `kde/home/` from the running
+system (global shortcuts, kwin, colours/fonts, mouse/touchpad/tablet, keyboard layouts, Konsole).
+The panel layout is not saved: it is tied to screen IDs. The repo is public, so check `git diff`
+before committing.
+
+### Moving to a new system
+
+Not in the repo, carry these over by hand:
+
+- [ ] `bash/bashrc.d/aliases.sh` (gitignored, personal paths)
+- [ ] `~/.gitconfig.local`, if used
+- [ ] `~/.ssh/` — keys **and** `config` (host names, kept out of this public repo)
+- [ ] GPG keys: `gpg --export-secret-keys --armor > keys.asc`
+- [ ] KeePassXC database (in Nextcloud) and the YubiKey setup
+- [ ] Run `./snapshot.sh` one last time and commit
 
 ## Bash
 

@@ -1,0 +1,30 @@
+[ButtonRebinds][Tablet][Wacom Intuos Pro L Pad]
+0=MouseButton,273
+1=Key,Control
+2=Key,Ctrl+Z
+3=Key,Ctrl+Shift+Z
+4=Key,]
+5=Key,[
+6=Key,Ins
+7=Key,Ctrl+E
+8=Key,Ctrl+Y
+
+[ButtonRebinds][TabletTool][Wacom Intuos Pro L Pen]
+329=Key,Meta+D
+331=MouseButton,274
+332=MouseButton,273
+
+[Libinput][1160][4122][DELL0A20:00 0488:101A Touchpad]
+Enabled=true
+NaturalScroll=false
+
+[Libinput][1267][10310][ELAN900C:00 04F3:2846]
+Enabled=true
+
+[Libinput][1386][791][Wacom Intuos Pro L Pen]
+OutputArea=0,0,1,1.111111111111111
+OutputName=DP-3
+
+[Mouse]
+X11LibInputXAccelProfileFlat=true
+XLbInptPointerAcceleration=1

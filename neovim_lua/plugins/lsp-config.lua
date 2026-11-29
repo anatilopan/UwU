@@ -20,6 +20,17 @@ return {
         end,
     },
     {
+        -- Non-LSP tools (formatters) that mason-lspconfig doesn't cover;
+        -- installed in the background on first start of a fresh system
+        "WhoIsSethDaniel/mason-tool-installer.nvim",
+        dependencies = { "williamboman/mason.nvim" },
+        config = function()
+            require("mason-tool-installer").setup({
+                ensure_installed = { "stylua" },
+            })
+        end,
+    },
+    {
         "neovim/nvim-lspconfig",
         config = function()
             -- Neovim 0.11+ API: nvim-lspconfig only ships the server defaults,
