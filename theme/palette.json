@@ -1,0 +1,60 @@
+{
+  "name": "Sakura Noir",
+  "variant": "dark",
+  "source": "Back in Black / Mountain Heather / Decanting / Funkie Friday / Moonscape (palettepoint)",
+
+  "base": {
+    "crust":    "#0C0A11",
+    "mantle":   "#110E18",
+    "base":     "#16131F",
+    "surface0": "#241E2C",
+    "surface1": "#342B38",
+    "surface2": "#4A3F4B",
+    "overlay":  "#806C79",
+    "subtext":  "#C1A0AC",
+    "text":     "#F0D9E4"
+  },
+
+  "accent": {
+    "pink":     "#E8A6C8",
+    "red":      "#E8899E",
+    "orange":   "#EBAA8A",
+    "yellow":   "#E9CC9C",
+    "green":    "#A9C48F",
+    "cyan":     "#94CCC8",
+    "blue":     "#9AAEE0",
+    "lavender": "#C3A8E6"
+  },
+
+  "roles": {
+    "background":     "base",
+    "panel":          "mantle",
+    "foreground":     "text",
+    "muted":          "overlay",
+    "selection":      "surface2",
+    "highlight":      "subtext",
+    "border_active":  "pink",
+    "border_inactive":"surface2",
+    "urgent":         "red",
+    "cursor":         "pink"
+  },
+
+  "ansi": {
+    "black":          "#342B38",
+    "red":            "#E8899E",
+    "green":          "#A9C48F",
+    "yellow":         "#E9CC9C",
+    "blue":           "#9AAEE0",
+    "magenta":        "#E8A6C8",
+    "cyan":           "#94CCC8",
+    "white":          "#C1A0AC",
+    "bright_black":   "#806C79",
+    "bright_red":     "#F2A3B4",
+    "bright_green":   "#BDD4A6",
+    "bright_yellow":  "#F2DCB6",
+    "bright_blue":    "#B3C3EA",
+    "bright_magenta": "#F2C0DA",
+    "bright_cyan":    "#AEDBD7",
+    "bright_white":   "#F0D9E4"
+  }
+}

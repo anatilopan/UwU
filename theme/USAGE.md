@@ -1,0 +1,152 @@
+# Where each color is used
+
+Every place a Sakura Noir color is set, grouped by color. To change a tint:
+edit `palette.json`, then update each location listed under that color.
+
+Locations name the setting rather than a line number, since line numbers shift.
+To find every use of a color across configs:
+
+```bash
+grep -rniF 'E8A6C8' ~/.config/{niri,foot,waybar,fuzzel,mako,swaylock,hypr} ~/Projects/Git/UwU/hyprlock
+```
+
+Some apps write colors without `#` (foot, swaylock) or with an alpha suffix
+(`RRGGBBAA`), so search for the six hex digits only.
+
+## Base
+
+### crust `#0C0A11`
+| File | Setting | Purpose |
+|---|---|---|
+| `hyprlock/lock-bg.sh` | `LINE_COLOR` | dark lines on the lock band edges |
+| `fuzzel/fuzzel.ini` | `selection-match` | matched letters in the highlighted entry |
+
+### mantle `#110E18`
+_not used yet_
+
+### base `#16131F`
+| File | Setting | Purpose |
+|---|---|---|
+| `niri/config.kdl` | `spawn-sh-at-startup` (swaybg `-c`) | wallpaper fallback if the image is missing |
+| `swaylock/config` | `color`, `inside-*-color` | lock screen background and ring center |
+| `hypr/hyprlock.conf` | `background > color`, `input-field > inner_color` (`CC` alpha) | lock fallback background, password box fill |
+| `hyprlock/lock-bg.sh` | `TINT` (25%) | tint inside the blurred lock band |
+| `foot/sakura-noir.ini` | `background`, text part of `cursor`, `jump-labels`, `scrollback-indicator`, `search-box-*` | terminal background, text on colored boxes |
+| `fuzzel/fuzzel.ini` | `background` (`eb` alpha) | launcher background |
+| `mako/config` | `background-color` (`eb` alpha) | notification background |
+
+### surface0 `#241E2C`
+_not used yet_
+
+### surface1 `#342B38`
+| File | Setting | Purpose |
+|---|---|---|
+| `foot/sakura-noir.ini` | `regular0` | ANSI black |
+| `fuzzel/fuzzel.ini` | `selection-text` | text of the highlighted entry |
+
+### surface2 `#4A3F4B`
+| File | Setting | Purpose |
+|---|---|---|
+| `niri/config.kdl` | `layout > border > inactive-color` | border of unfocused windows |
+| `niri/config.kdl` | `layout > focus-ring > inactive-color` | focus ring on other monitors (ring is off) |
+| `foot/sakura-noir.ini` | `selection-background` | selected text |
+| `mako/config` | `progress-color`, `[urgency=low] border-color` | progress bar, low-urgency border |
+
+### overlay `#806C79`
+| File | Setting | Purpose |
+|---|---|---|
+| `hypr/hyprlock.conf` | `placeholder_text` | password placeholder |
+| `foot/sakura-noir.ini` | `bright0` | ANSI bright black (comments, autosuggestions) |
+| `fuzzel/fuzzel.ini` | `placeholder`, `counter` | placeholder text, match counter |
+
+### subtext `#C1A0AC`
+| File | Setting | Purpose |
+|---|---|---|
+| `foot/sakura-noir.ini` | `regular7` | ANSI white |
+| `fuzzel/fuzzel.ini` | `selection` | highlighted entry |
+| `mako/config` | `[urgency=low] text-color` | low-urgency text |
+
+### text `#F0D9E4`
+| File | Setting | Purpose |
+|---|---|---|
+| `swaylock/config` | `text-color`, `text-clear-color`, `text-ver-color`, `layout-text-color` | lock screen text, keyboard layout label |
+| `hypr/hyprlock.conf` | clock, date and layout labels, `input-field > font_color` | clock, date, keyboard layout, password dots |
+| `foot/sakura-noir.ini` | `foreground`, `selection-foreground`, `bright7` | terminal text, ANSI bright white |
+| `fuzzel/fuzzel.ini` | `text`, `input` | entries, typed text |
+| `mako/config` | `text-color` | notification text |
+
+## Accents
+
+### pink `#E8A6C8`
+| File | Setting | Purpose |
+|---|---|---|
+| `niri/config.kdl` | `layout > border > active-color` | border of the focused window |
+| `niri/config.kdl` | `layout > focus-ring > active-color` | focus ring (ring is off) |
+| `swaylock/config` | `ring-color` | lock ring, idle |
+| `hypr/hyprlock.conf` | `input-field > outer_color` | password box outline, idle |
+| `foot/sakura-noir.ini` | `cursor` (cursor part), `regular5` | cursor, ANSI magenta |
+| `fuzzel/fuzzel.ini` | `prompt`, `match`, `border` | prompt, matched letters, border |
+| `mako/config` | `border-color` | normal notification border |
+
+### red `#E8899E`
+| File | Setting | Purpose |
+|---|---|---|
+| `niri/config.kdl` | `layout > border > urgent-color` | border of windows asking for attention |
+| `swaylock/config` | `ring-wrong-color`, `bs-hl-color`, `text-wrong-color` | wrong password, backspace |
+| `hypr/hyprlock.conf` | `input-field > fail_color`, `fail_text` | wrong password |
+| `foot/sakura-noir.ini` | `regular1`, `search-box-no-match` | ANSI red, search with no match |
+| `mako/config` | `[urgency=high] border-color` | critical notification border |
+
+### orange `#EBAA8A`
+| File | Setting | Purpose |
+|---|---|---|
+| `swaylock/config` | `ring-caps-lock-color` | Caps Lock on |
+| `hypr/hyprlock.conf` | `input-field > capslock_color` | Caps Lock on |
+
+### yellow `#E9CC9C`
+| File | Setting | Purpose |
+|---|---|---|
+| `swaylock/config` | `ring-clear-color` | input cleared |
+| `foot/sakura-noir.ini` | `regular3`, `jump-labels`, `search-box-match` | ANSI yellow, URL jump labels, search match |
+
+### green `#A9C48F`
+| File | Setting | Purpose |
+|---|---|---|
+| `swaylock/config` | `key-hl-color` | key press flash |
+| `foot/sakura-noir.ini` | `regular2` | ANSI green |
+
+### cyan `#94CCC8`
+| File | Setting | Purpose |
+|---|---|---|
+| `foot/sakura-noir.ini` | `regular6` | ANSI cyan |
+
+### blue `#9AAEE0`
+| File | Setting | Purpose |
+|---|---|---|
+| `swaylock/config` | `ring-ver-color` | verifying password |
+| `hypr/hyprlock.conf` | `input-field > check_color` | verifying password |
+| `foot/sakura-noir.ini` | `regular4`, `urls`, `scrollback-indicator` | ANSI blue, links |
+
+### lavender `#C3A8E6`
+_not used yet_
+
+## Not from the palette
+
+Colors still at an app default, to be replaced or kept on purpose.
+
+| File | Setting | Value | Note |
+|---|---|---|---|
+| `niri/config.kdl` | `layout > shadow > color` | `#0007` | niri default, shadow is off |
+
+## Terminal-only shades
+
+Used only as ANSI bright colors, defined in the `ansi` block of `palette.json`.
+
+| Hex | File | Setting |
+|---|---|---|
+| `#F2A3B4` | `foot/sakura-noir.ini` | `bright1` |
+| `#BDD4A6` | `foot/sakura-noir.ini` | `bright2` |
+| `#F2DCB6` | `foot/sakura-noir.ini` | `bright3` |
+| `#B3C3EA` | `foot/sakura-noir.ini` | `bright4` |
+| `#F2C0DA` | `foot/sakura-noir.ini` | `bright5` |
+| `#AEDBD7` | `foot/sakura-noir.ini` | `bright6` |

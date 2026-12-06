@@ -1,19 +1,23 @@
 # mako (notifications), linked to ~/.config/mako/config
 # Reload after editing: makoctl reload
-font=FiraMono Nerd Font 10
+font=JetBrainsMono Nerd Font 10
 width=360
 padding=10
-margin=10
-border-size=2
-border-radius=8
+margin=12
+border-size=1
+border-radius=4
 default-timeout=5000
 
-# Catppuccin Mocha
-background-color=#1e1e2e
-text-color=#cdd6f4
-border-color=#cba6f7
-progress-color=over #313244
+# Sakura Noir
+background-color=#16131Feb
+text-color=#F0D9E4
+border-color=#E8A6C8
+progress-color=over #4A3F4B
+
+[urgency=low]
+border-color=#4A3F4B
+text-color=#C1A0AC
 
 [urgency=high]
-border-color=#fab387
+border-color=#E8899E
 default-timeout=0

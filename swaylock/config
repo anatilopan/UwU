@@ -2,26 +2,30 @@
 show-failed-attempts
 indicator-caps-lock
 ignore-empty-password
-font=FiraMono Nerd Font
+font=JetBrainsMono Nerd Font
 
-# Catppuccin Mocha
-color=1e1e2e
-inside-color=1e1e2e
-inside-clear-color=1e1e2e
-inside-ver-color=1e1e2e
-inside-wrong-color=1e1e2e
-ring-color=cba6f7
-ring-clear-color=f9e2af
-ring-ver-color=89b4fa
-ring-wrong-color=f38ba8
-key-hl-color=a6e3a1
-bs-hl-color=f38ba8
+# Sakura Noir
+color=16131F
+inside-color=16131F
+inside-clear-color=16131F
+inside-ver-color=16131F
+inside-wrong-color=16131F
+ring-color=E8A6C8
+ring-clear-color=E9CC9C
+ring-ver-color=9AAEE0
+ring-wrong-color=E8899E
+ring-caps-lock-color=EBAA8A
+key-hl-color=A9C48F
+bs-hl-color=E8899E
 line-color=00000000
 line-clear-color=00000000
 line-ver-color=00000000
 line-wrong-color=00000000
 separator-color=00000000
-text-color=cdd6f4
-text-clear-color=cdd6f4
-text-ver-color=cdd6f4
-text-wrong-color=f38ba8
+text-color=F0D9E4
+text-clear-color=F0D9E4
+text-ver-color=F0D9E4
+text-wrong-color=E8899E
+layout-text-color=F0D9E4
+layout-bg-color=00000000
+layout-border-color=00000000
