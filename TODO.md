@@ -77,7 +77,11 @@ Every use of a color is logged in `theme/USAGE.md`.
 - [ ] Themes for terminal apps
   - [x] bat: `BAT_THEME=ansi` (follows the foot colors), colored man pages
   - [x] btop: `btop/themes/sakura-noir.theme`, `btop.conf` and theme linked
-  - [ ] Neovim: port from Catppuccin to Sakura Noir, link the config
+  - [x] Neovim: Sakura Noir through catppuccin's `color_overrides`
+    - [x] palette mapped in `neovim_lua/plugins/catppuccin.lua`
+    - [x] link the config, first start installs the plugins
+    - [x] needs `tree-sitter-cli` (parsers), `npm` and `unzip` (mason: pyright, jsonls, stylua)
+    - [x] `:checkhealth mason`: only warnings for runtimes no server here uses
   - [ ] yazi: Sakura Noir flavor (optional)
 
 ## Desktop polish

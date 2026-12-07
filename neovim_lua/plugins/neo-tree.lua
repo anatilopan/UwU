@@ -5,14 +5,14 @@ return {
         "nvim-lua/plenary.nvim",
         "nvim-tree/nvim-web-devicons",
         "MunifTanjim/nui.nvim",
-        "3rd/image.nvim",
+        -- no image.nvim: it needs luarocks to build and foot has no kitty image protocol
     },
     lazy = false,
     config = function()
         require("neo-tree").setup({
             window = {
                 mappings = {
-                    ["P"] = { "toggle_preview", config = { use_float = false, use_image_nvim = true } },
+                    ["P"] = { "toggle_preview", config = { use_float = false } },
                 },
             },
         })

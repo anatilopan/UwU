@@ -7,8 +7,12 @@ Locations name the setting rather than a line number, since line numbers shift.
 To find every use of a color across configs:
 
 ```bash
-grep -rniF 'E8A6C8' ~/.config/{niri,foot,waybar,fuzzel,mako,swaylock,hypr} ~/Projects/Git/UwU/{hyprlock,sddm,btop,plymouth,niri,joe_omp.json}
+grep -rniF 'E8A6C8' ~/.config/{niri,foot,waybar,fuzzel,mako,swaylock,hypr} ~/Projects/Git/UwU/{hyprlock,sddm,btop,plymouth,niri,swayosd,neovim_lua,joe_omp.json}
 ```
+
+Neovim (`neovim_lua/plugins/catppuccin.lua`) uses every color once, in catppuccin's
+`color_overrides` table: catppuccin's names map to the palette there (comments say which),
+so it isn't repeated in the tables below.
 
 Plymouth scripts use 0..1 floats (`#16131F` = 0.086, 0.075, 0.122), so search those by name.
 Some apps write colors without `#` (foot, swaylock) or with an alpha suffix

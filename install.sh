@@ -142,7 +142,7 @@ hint() {
 # Clipboard: wl-clipboard on Wayland, xclip on X11
 if [[ -n ${WAYLAND_DISPLAY:-} ]]; then clip=wl-copy; else clip=xclip; fi
 
-tools=(oh-my-posh fzf zoxide bat eza fd tldr nvim tree-sitter gcc pyenv git curl "$clip" fc-list)
+tools=(oh-my-posh fzf zoxide bat eza fd tldr nvim tree-sitter gcc npm unzip pyenv git curl "$clip" fc-list)
 # niri desktop: compositor, bar, launcher, notifications, lock/idle, wallpaper, X11 apps
 tools+=(niri waybar fuzzel mako swaylock swayidle swaybg xwayland-satellite brightnessctl wpctl swayosd-server)
 

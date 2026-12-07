@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `neovim_lua/plugins/catppuccin.lua`: Neovim in Sakura Noir, catppuccin's mocha palette replaced through `color_overrides` (keywords pink, plugins follow);
+- `neovim_lua/plugins/neo-tree.lua`: no `image.nvim` (needs luarocks to build, foot has no kitty image protocol), `P` previews text only;
 - `waybar/style.css`: drawer arrows, start menu button and the lines between entries centered on the bar (same 5px gap on both sides of every line);
 - `niri/config.kdl`: splash first in autostart, Bibata Modern Classic cursor;
 - `install.sh`: link for `session-splash`;
