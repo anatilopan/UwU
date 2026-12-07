@@ -80,12 +80,8 @@ Every use of a color is logged in `theme/USAGE.md`.
 
 ## Repo
 
-- [ ] Commit the waybar changes
-- [ ] Move the live configs into the repo and link them back
-  - [ ] `niri/config.kdl` (replace the Fedora one)
-  - [ ] `foot/foot.ini`
-  - [ ] `environment.d/im.conf`
-  - [ ] `systemd/user/pam-kwallet-init.service` (unlocks KWallet on niri so Nextcloud stays signed in)
+- [x] Move the live configs into the repo and link them back: `niri/config.kdl` (replaced the Fedora one), `foot/foot.ini`, `environment.d/im.conf`, `systemd/user/pam-kwallet-init.service`; all listed in `install.sh` links
+  - [ ] Wacom tablet: the Fedora config mapped it to `DP-3` (`input > tablet > map-to-output`), add it back if the tablet is used
 - [ ] Clean up Fedora leftovers (konsole, dnf paths in `install.sh`)
 - [ ] Update `README.md` for Arch
 - [ ] Merge `arch` into `master` when it's stable

@@ -1,0 +1,11 @@
+[Unit]
+Description=Unlock KWallet with the login password (outside Plasma)
+After=graphical-session.target
+Before=xdg-desktop-autostart.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/pam_kwallet_init
+
+[Install]
+WantedBy=xdg-desktop-autostart.target

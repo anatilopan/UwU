@@ -47,12 +47,20 @@ links=(
     "neovim_lua"            "$HOME/.config/nvim/lua"
     "joe_omp.json"          "$HOME/.config/oh-my-posh/joe_omp.json"
     "btop/btop.conf"        "$HOME/.config/btop/btop.conf"
+    "btop/themes/sakura-noir.theme" "$HOME/.config/btop/themes/sakura-noir.theme"
+    "foot/foot.ini"         "$HOME/.config/foot/foot.ini"
+    "foot/sakura-noir.ini"  "$HOME/.config/foot/sakura-noir.ini"
+    "environment.d/im.conf" "$HOME/.config/environment.d/im.conf"
     # niri desktop
     "niri/config.kdl"       "$HOME/.config/niri/config.kdl"
     "waybar"                "$HOME/.config/waybar"
     "fuzzel/fuzzel.ini"     "$HOME/.config/fuzzel/fuzzel.ini"
     "mako/config"           "$HOME/.config/mako/config"
     "swaylock/config"       "$HOME/.config/swaylock/config"
+    "hyprlock/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf"
+    "hyprlock/lock-bg.sh"   "$HOME/.local/bin/lock-bg"
+    # unlocks KWallet on niri; enable once: systemctl --user enable pam-kwallet-init.service
+    "systemd/user/pam-kwallet-init.service" "$HOME/.config/systemd/user/pam-kwallet-init.service"
 )
 
 link() {
