@@ -53,11 +53,11 @@ Every use of a color is logged in `theme/USAGE.md`.
 
 ### Nice to have
 
-- [ ] `swayosd`: volume / brightness popup
-  - [ ] install `swayosd`
-  - [ ] start `swayosd-server` from niri
-  - [ ] point the XF86 volume / brightness keys at `swayosd-client`
-  - [ ] style it in Sakura Noir, log colors in `theme/USAGE.md`
+- [x] `swayosd`: volume / brightness popup
+  - [x] install `swayosd`
+  - [x] start `swayosd-server` from niri
+  - [x] point the XF86 volume / brightness keys at `swayosd-client` (brightness: brightnessctl + popup, no `video` group needed)
+  - [x] style it in Sakura Noir, log colors in `theme/USAGE.md`
 - [x] `wlsunset`: night light
   - [x] install `wlsunset`
   - [x] fixed times, warm 20:00-07:00 (no location in a public repo)

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `swayosd/`: volume and brightness popup in Sakura Noir (thin pink line like the splash screens); volume and mic keys go through `swayosd-client`, brightness keys through `brightness.sh` (brightnessctl, then the popup); server started from niri;
 - `waybar/`: night light toggle in the drawer (`menu.sh nightlight`, wlsunset warm from 20:00 to 07:00, started from niri); start menu button is now a cherry blossom (`waybar/sakura.png`) instead of the Arch logo;
 - `plymouth/sakura-noir/`: Plymouth boot and resume splash: pink cherry blossom (`sakura.svg`), progress line, messages and password prompt in the palette;
 - `niri/splash.py`: after-login splash on every monitor (GTK layer shell): lock image, clock and date like the login screen, a pink line filling up, fades out after 2 s;

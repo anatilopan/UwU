@@ -1,0 +1,18 @@
+# swayosd: volume / brightness popup. ~/.config/swayosd is linked to this folder.
+# Defaults and all keys: /etc/xdg/swayosd/config.toml   Reference: swayosd-client --help
+[server]
+# style.css is found next to this file (~/.config/swayosd/style.css)
+
+# a little above the bottom edge, like a laptop OSD
+top_margin = 0.85
+
+# volume keys stop at 100% (wpctl -l 1.0 did the same before)
+max_volume = 100
+
+min_brightness = 5
+show_percentage = true
+
+# popup visible for 1 s after the last key press
+duration = 1000
+
+[client]

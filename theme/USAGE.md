@@ -29,6 +29,7 @@ _not used yet_
 ### base `#16131F`
 | File | Setting | Purpose |
 |---|---|---|
+| `swayosd/style.css` | `window#osd` background (92%) | popup background |
 | `niri/config.kdl` | `spawn-sh-at-startup` (swaybg `-c`) | wallpaper fallback if the image is missing |
 | `swaylock/config` | `color`, `inside-*-color` | lock screen background and ring center |
 | `hypr/hyprlock.conf` | `background > color`, `input-field > inner_color` (`CC` alpha) | lock fallback background, password box fill |
@@ -58,6 +59,7 @@ _not used yet_
 ### surface2 `#4A3F4B`
 | File | Setting | Purpose |
 |---|---|---|
+| `swayosd/style.css` | `window#osd` border, `trough` | popup border, empty part of the line |
 | `niri/config.kdl` | `layout > border > inactive-color` | border of unfocused windows |
 | `niri/config.kdl` | `layout > focus-ring > inactive-color` | focus ring on other monitors (ring is off) |
 | `foot/sakura-noir.ini` | `selection-background` | selected text |
@@ -108,6 +110,7 @@ _not used yet_
 | `btop/themes/sakura-noir.theme` | `main_fg`, `title`, `selected_fg` | btop text |
 | `plymouth/sakura-noir/sakura-noir.script` | `display_password_callback` | password prompt |
 | `niri/splash.py` | `label` color | splash clock and date |
+| `swayosd/style.css` | `label` | popup percentage |
 
 ## Accents
 | `joe_omp.json` | git, executiontime foreground | branch, timer |
@@ -132,6 +135,7 @@ _not used yet_
 | `niri/config.kdl` | `recent-windows > highlight > active-color` | Alt+Tab selection |
 | `plymouth/sakura-noir/` images | `sakura.svg` petals -> `logo.png`, `fill.png` | boot blossom, progress fill |
 | `niri/splash.py` | `progressbar progress` | splash progress fill |
+| `swayosd/style.css` | `image`, `progress` | popup icon, volume / brightness fill |
 
 ### red `#E8899E`
 | File | Setting | Purpose |

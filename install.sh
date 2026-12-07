@@ -57,6 +57,7 @@ links=(
     # niri desktop
     "niri/config.kdl"       "$HOME/.config/niri/config.kdl"
     "waybar"                "$HOME/.config/waybar"
+    "swayosd"               "$HOME/.config/swayosd"
     "fuzzel/fuzzel.ini"     "$HOME/.config/fuzzel/fuzzel.ini"
     "mako/config"           "$HOME/.config/mako/config"
     "swaylock/config"       "$HOME/.config/swaylock/config"
@@ -143,7 +144,7 @@ if [[ -n ${WAYLAND_DISPLAY:-} ]]; then clip=wl-copy; else clip=xclip; fi
 
 tools=(oh-my-posh fzf zoxide bat eza fd tldr nvim tree-sitter gcc pyenv git curl "$clip" fc-list)
 # niri desktop: compositor, bar, launcher, notifications, lock/idle, wallpaper, X11 apps
-tools+=(niri waybar fuzzel mako swaylock swayidle swaybg xwayland-satellite brightnessctl wpctl)
+tools+=(niri waybar fuzzel mako swaylock swayidle swaybg xwayland-satellite brightnessctl wpctl swayosd-server)
 
 echo
 echo "Tools (package manager: ${pm:-unknown}):"

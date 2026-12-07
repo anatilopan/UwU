@@ -1,0 +1,51 @@
+/* swayosd popup in Sakura Noir (theme/palette.json), GTK 4 CSS.
+   Same frame as waybar, fuzzel and mako: base at 92%, 1px surface2 border, 4px corners.
+   Selectors from /etc/xdg/swayosd/style.css */
+@define-color base     #16131F;
+@define-color surface2 #4A3F4B;
+@define-color overlay  #806C79;
+@define-color text     #F0D9E4;
+@define-color pink     #E8A6C8;
+
+window#osd {
+    background: alpha(@base, 0.92);
+    border: 1px solid @surface2;
+    border-radius: 4px;
+}
+window#osd #container { margin: 12px 16px; }
+
+window#osd image { color: @pink; }
+window#osd label {
+    color: @text;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+}
+
+/* muted volume, mic off: dimmed */
+window#osd progressbar:disabled,
+window#osd image:disabled { opacity: 0.5; }
+
+/* thin line like the boot and login splash: surface2 track, pink fill */
+window#osd progressbar,
+window#osd segmentedprogress {
+    min-height: 4px;
+    border-radius: 2px;
+    background: transparent;
+    border: none;
+}
+window#osd trough,
+window#osd segment {
+    min-height: inherit;
+    border-radius: inherit;
+    border: none;
+    background: @surface2;
+}
+window#osd progress,
+window#osd segment.active {
+    min-height: inherit;
+    border-radius: inherit;
+    border: none;
+    background: @pink;
+}
+window#osd segment { margin-left: 6px; }
+window#osd segment:first-child { margin-left: 0; }
