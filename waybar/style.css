@@ -1,43 +1,74 @@
-/* Catppuccin Mocha, like Neovim and the rest of the niri setup */
-@define-color base     #1e1e2e;
-@define-color surface0 #313244;
-@define-color surface1 #45475a;
-@define-color text     #cdd6f4;
-@define-color subtext  #a6adc8;
-@define-color mauve    #cba6f7;
-@define-color peach    #fab387;
-@define-color red      #f38ba8;
+/* Sakura Noir, see theme/palette.json */
+@define-color crust    #0C0A11;
+@define-color base     #16131F;
+@define-color surface1 #342B38;
+@define-color surface2 #4A3F4B;
+@define-color overlay  #806C79;
+@define-color subtext  #C1A0AC;
+@define-color text     #F0D9E4;
+@define-color pink     #E8A6C8;
+@define-color red      #E8899E;
+@define-color orange   #EBAA8A;
+@define-color green    #A9C48F;
 
 * {
-    font-family: "FiraMono Nerd Font", monospace;
+    font-family: "JetBrainsMono Nerd Font", monospace;
     font-size: 13px;
     min-height: 0;
 }
 
+/* floating bar: same border and corners as niri windows */
 window#waybar {
-    background: alpha(@base, 0.9);
+    background: alpha(@base, 0.92);
     color: @text;
+    border: 1px solid @surface2;
+    border-radius: 4px;
 }
 
+tooltip {
+    background: @base;
+    border: 1px solid @surface2;
+    border-radius: 4px;
+}
+tooltip label { color: @text; }
+
+/* workspaces */
 #workspaces button {
     padding: 0 8px;
-    color: @subtext;
-    border-radius: 6px;
+    margin: 3px 2px;
+    color: @overlay;
+    border-radius: 4px;
 }
 #workspaces button.active {
     color: @base;
-    background: @mauve;
+    background: @pink;
 }
+#workspaces button.urgent {
+    color: @base;
+    background: @red;
+}
+/* hover = same highlight as fuzzel */
 #workspaces button:hover {
-    background: @surface1;
+    color: @surface1;
+    background: @subtext;
+    box-shadow: none;
 }
 
-#window, #clock, #language, #pulseaudio, #network, #battery, #tray {
+#window, #clock, #idle_inhibitor, #language, #cpu, #memory,
+#pulseaudio, #network, #bluetooth, #power-profiles-daemon, #battery, #tray {
     padding: 0 10px;
 }
+
 #window { color: @subtext; }
 #clock  { font-weight: bold; }
 
-#pulseaudio.muted, #network.disconnected { color: @subtext; }
-#battery.warning:not(.charging)  { color: @peach; }
+/* states */
+#idle_inhibitor.activated { color: @pink; }
+#pulseaudio.muted, #network.disconnected,
+#bluetooth.off, #bluetooth.disabled { color: @overlay; }
+#bluetooth.connected { color: @pink; }
+#power-profiles-daemon.performance { color: @orange; }
+#power-profiles-daemon.power-saver { color: @green; }
+#battery.charging, #battery.plugged { color: @green; }
+#battery.warning:not(.charging)  { color: @orange; }
 #battery.critical:not(.charging) { color: @red; }

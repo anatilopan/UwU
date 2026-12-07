@@ -46,6 +46,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `waybar/`: floating bar in Sakura Noir; calendar tooltip on the clock (scroll for months, right click for year view); idle inhibitor, CPU, memory, bluetooth and power profile modules; click actions (pavucontrol, `nmtui`, `bluetui`, `btop`);
+- `theme/USAGE.md`: waybar colors logged;
+- `TODO.md`: remaining Arch steps split into sub-steps;
 - `bashrc`: oh-my-posh config loaded from `~/.config/oh-my-posh/joe_omp.json`, so the repo can live anywhere;
 - `README.md`: setup for any distro, optional install steps, `snapshot.sh`, Mason tools installed automatically;
 - `neovim_lua/plugins/lsp-config.lua`, `telescope.lua`, `neo-tree.lua`: `desc` on every mapping;

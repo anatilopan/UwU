@@ -1,14 +1,21 @@
 // waybar config, ~/.config/waybar is linked to this folder
-// Reference: https://github.com/Alexays/Waybar/wiki   Reload: pkill -SIGUSR2 waybar
+// Reference: man waybar, man waybar-<module>   Reload: pkill -SIGUSR2 waybar
 {
     "layer": "top",
     "position": "top",
     "height": 30,
-    "spacing": 4,
+    "spacing": 2,
+    // floating: 4px from the screen edges, no gap at the bottom (niri adds it)
+    "margin-top": 4,
+    "margin-left": 4,
+    "margin-right": 4,
 
     "modules-left": ["niri/workspaces", "niri/window"],
     "modules-center": ["clock"],
-    "modules-right": ["niri/language", "pulseaudio", "network", "battery", "tray"],
+    "modules-right": [
+        "idle_inhibitor", "niri/language", "cpu", "memory",
+        "pulseaudio", "network", "bluetooth", "power-profiles-daemon", "battery", "tray"
+    ],
 
     "niri/workspaces": {
         "format": "{index}"
@@ -17,31 +24,93 @@
         "max-length": 60,
         "separate-outputs": true
     },
+    // hover: calendar. scroll: change month, middle click: back to today,
+    // right click: month / year view
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months":   "<span color='#E8A6C8'><b>{}</b></span>",
+                "weekdays": "<span color='#C1A0AC'><b>{}</b></span>",
+                "days":     "<span color='#F0D9E4'>{}</span>",
+                "weeks":    "<span color='#806C79'>W{}</span>",
+                "today":    "<span color='#16131F' background='#E8A6C8'><b>{}</b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-click-middle": "shift_reset",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    // eye open = auto-lock paused (watching something), eye closed = auto-lock active
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "", "deactivated": "" },
+        "tooltip-format-activated": "auto-lock paused",
+        "tooltip-format-deactivated": "auto-lock active"
+    },
     "niri/language": {
         "format": "{short}"
     },
-    "clock": {
-        "format": "{:%a %d %b  %H:%M}",
-        "tooltip-format": "<tt>{calendar}</tt>"
+    "cpu": {
+        "format": " {usage}%",
+        "interval": 5,
+        "on-click": "foot -e btop"
+    },
+    "memory": {
+        "format": " {percentage}%",
+        "interval": 5,
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB",
+        "on-click": "foot -e btop"
     },
     "pulseaudio": {
         "format": "{icon} {volume}%",
-        "format-muted": " muted",
+        "format-muted": " mute",
         "format-icons": { "default": ["", "", ""] },
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "scroll-step": 5
     },
     "network": {
         "format-wifi": " {essid}",
         "format-ethernet": " wired",
         "format-disconnected": " offline",
-        "tooltip-format": "{ifname}  {ipaddr}"
+        "tooltip-format": "{ifname}  {ipaddr}  {signalStrength}%",
+        "on-click": "foot -e nmtui connect"
+    },
+    "bluetooth": {
+        "format": "",
+        "format-off": "",
+        "format-disabled": "",
+        "format-connected": " {device_alias}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "foot -e bluetui"
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        },
+        "tooltip-format": "power profile: {profile}"
     },
     "battery": {
         "states": { "warning": 25, "critical": 10 },
         "format": "{icon} {capacity}%",
         "format-charging": " {capacity}%",
-        "format-icons": ["", "", "", "", ""]
+        "format-plugged": " {capacity}%",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "{timeTo}"
     },
     "tray": {
         "spacing": 8

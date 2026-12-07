@@ -20,7 +20,7 @@ Every use of a color is logged in `theme/USAGE.md`.
 - [x] foot colors: `foot/sakura-noir.ini` included from foot.ini, alpha 0.92, font size 10
 - [x] fuzzel: Sakura Noir, 1px border radius 4, foot as terminal
 - [x] mako: Sakura Noir, border by urgency (low surface2, normal pink, high red + sticky)
-- [ ] waybar (modules + style.css), style urgent workspaces red
+- [x] waybar: floating, Sakura Noir, urgent workspaces red, hover calendar, click actions (pavucontrol, nmtui, bluetui, btop)
 
 ## Missing shell parts
 
@@ -37,24 +37,78 @@ Every use of a color is logged in `theme/USAGE.md`.
 
 ### Bar helpers (with waybar)
 
-- [ ] `pavucontrol`: opened from the volume module
-- [x] `nmtui`: ships with networkmanager
-- [ ] `bluetui`: bluetooth pairing
+- [x] `pavucontrol`: opened from the volume module
+- [x] `nmtui`: ships with networkmanager, `nmtui connect` from the network module
+- [x] `bluetui`: bluetooth pairing
+- [x] `btop`: opened from the CPU / RAM modules
 
 ### Nice to have
 
 - [ ] `swayosd`: volume / brightness popup
+  - [ ] install `swayosd`
+  - [ ] start `swayosd-server` from niri
+  - [ ] point the XF86 volume / brightness keys at `swayosd-client`
+  - [ ] style it in Sakura Noir, log colors in `theme/USAGE.md`
 - [ ] `wlsunset`: night light
+  - [ ] install `wlsunset`
+  - [ ] pick fixed times (`-S` / `-s`) or location (`-l` / `-L`)
+  - [ ] start it from niri
+  - [ ] optional: waybar toggle
 - [ ] `cliphist`: clipboard history through fuzzel
+  - [ ] install `cliphist`
+  - [ ] start `wl-paste --watch cliphist store` from niri
+  - [ ] keybind (Mod+V): `cliphist list | fuzzel --dmenu | cliphist decode | wl-copy`
 
-## CLI tools (used by bashrc)
+## Shell and CLI tools
 
-- [ ] `bat`, `eza`, `tldr`, `btop`
-- [ ] `oh-my-posh-bin` (AUR)
+- [ ] Install the tools
+  - [ ] `bat`: `cat` with syntax highlighting
+  - [ ] `eza`: `ls` with icons, git status, tree view
+  - [ ] `tealdeer`: `tldr`, short examples for commands; run `tldr --update` once
+- [ ] Bash config from the repo (`bash/`)
+  - [ ] compare `bash/bashrc` with the current `~/.bashrc`, keep the yazi `y()` wrapper
+  - [ ] drop or install what it expects: pyenv, cargo, `~/.bashrc.d/aliases.sh`
+  - [ ] link `~/.bashrc`, `~/.bashrc.d`, `~/.inputrc`
+- [ ] oh-my-posh prompt
+  - [ ] install `oh-my-posh-bin` (AUR)
+  - [ ] recolor `joe_omp.json` to Sakura Noir
+  - [ ] link it to `~/.config/oh-my-posh/joe_omp.json`
+- [ ] Themes for terminal apps
+  - [ ] bat: `BAT_THEME=ansi` (follows the foot colors)
+  - [ ] btop: Sakura Noir theme, update `btop/btop.conf`, link it
+  - [ ] Neovim: port from Catppuccin to Sakura Noir, link the config
+  - [ ] yazi: Sakura Noir flavor (optional)
+
+## Desktop polish
+
+- [ ] niri shadow (optional)
+- [ ] GTK / Qt apps (dolphin, pavucontrol, ...): dark theme with the pink accent
+- [ ] Better wallpaper: landscape, 1920x1080 or larger
+
+## Repo
+
+- [ ] Commit the waybar changes
+- [ ] Move the live configs into the repo and link them back
+  - [ ] `niri/config.kdl` (replace the Fedora one)
+  - [ ] `foot/foot.ini`
+  - [ ] `environment.d/im.conf`
+  - [ ] `systemd/user/pam-kwallet-init.service` (unlocks KWallet on niri so Nextcloud stays signed in)
+- [ ] Clean up Fedora leftovers (konsole, dnf paths in `install.sh`)
+- [ ] Update `README.md` for Arch
+- [ ] Merge `arch` into `master` when it's stable
 
 ## Later
 
-- [ ] Port Sakura Noir to other devices: Windows Terminal, Termux (Android), Mint terminal, VS Code
-- [ ] Go through `flatpaks.txt`, keep what's still needed
+- [ ] Port Sakura Noir to other devices
+  - [ ] Windows Terminal: color scheme JSON
+  - [ ] Termux (Android): `colors.properties`
+  - [ ] Mint: terminal profile
+  - [ ] VS Code: color theme
+- [ ] Flatpaks
+  - [ ] go through `flatpaks.txt`, keep what's still needed
+  - [ ] add the Flathub remote, install the keepers
 - [ ] Backups
-- [ ] Clean up Fedora leftovers in the repo (konsole, dnf paths in install.sh)
+  - [ ] decide what to back up (home, configs; dotfiles are already in git)
+  - [ ] pick a tool (restic or borg) and a target (external disk, Nextcloud)
+  - [ ] schedule it with a systemd timer
+  - [ ] test a restore

@@ -34,6 +34,8 @@ _not used yet_
 | `foot/sakura-noir.ini` | `background`, text part of `cursor`, `jump-labels`, `scrollback-indicator`, `search-box-*` | terminal background, text on colored boxes |
 | `fuzzel/fuzzel.ini` | `background` (`eb` alpha) | launcher background |
 | `mako/config` | `background-color` (`eb` alpha) | notification background |
+| `waybar/style.css` | `window#waybar` background (92%), tooltip, text on active/urgent workspace | bar background |
+| `waybar/config.jsonc` | `clock > calendar > format > today` (text) | today's date in the calendar |
 
 ### surface0 `#241E2C`
 _not used yet_
@@ -43,6 +45,7 @@ _not used yet_
 |---|---|---|
 | `foot/sakura-noir.ini` | `regular0` | ANSI black |
 | `fuzzel/fuzzel.ini` | `selection-text` | text of the highlighted entry |
+| `waybar/style.css` | `#workspaces button:hover` color | text on hovered workspace |
 
 ### surface2 `#4A3F4B`
 | File | Setting | Purpose |
@@ -51,6 +54,7 @@ _not used yet_
 | `niri/config.kdl` | `layout > focus-ring > inactive-color` | focus ring on other monitors (ring is off) |
 | `foot/sakura-noir.ini` | `selection-background` | selected text |
 | `mako/config` | `progress-color`, `[urgency=low] border-color` | progress bar, low-urgency border |
+| `waybar/style.css` | `window#waybar` and tooltip border | bar border |
 
 ### overlay `#806C79`
 | File | Setting | Purpose |
@@ -58,6 +62,8 @@ _not used yet_
 | `hypr/hyprlock.conf` | `placeholder_text` | password placeholder |
 | `foot/sakura-noir.ini` | `bright0` | ANSI bright black (comments, autosuggestions) |
 | `fuzzel/fuzzel.ini` | `placeholder`, `counter` | placeholder text, match counter |
+| `waybar/style.css` | inactive workspaces, muted/offline/bluetooth off | dimmed modules |
+| `waybar/config.jsonc` | `clock > calendar > format > weeks` | week numbers |
 
 ### subtext `#C1A0AC`
 | File | Setting | Purpose |
@@ -65,6 +71,8 @@ _not used yet_
 | `foot/sakura-noir.ini` | `regular7` | ANSI white |
 | `fuzzel/fuzzel.ini` | `selection` | highlighted entry |
 | `mako/config` | `[urgency=low] text-color` | low-urgency text |
+| `waybar/style.css` | `#window`, `#workspaces button:hover` background | window title, workspace hover |
+| `waybar/config.jsonc` | `clock > calendar > format > weekdays` | weekday names |
 
 ### text `#F0D9E4`
 | File | Setting | Purpose |
@@ -74,6 +82,8 @@ _not used yet_
 | `foot/sakura-noir.ini` | `foreground`, `selection-foreground`, `bright7` | terminal text, ANSI bright white |
 | `fuzzel/fuzzel.ini` | `text`, `input` | entries, typed text |
 | `mako/config` | `text-color` | notification text |
+| `waybar/style.css` | `window#waybar` color, tooltip label | bar text |
+| `waybar/config.jsonc` | `clock > calendar > format > days` | calendar days |
 
 ## Accents
 
@@ -87,6 +97,8 @@ _not used yet_
 | `foot/sakura-noir.ini` | `cursor` (cursor part), `regular5` | cursor, ANSI magenta |
 | `fuzzel/fuzzel.ini` | `prompt`, `match`, `border` | prompt, matched letters, border |
 | `mako/config` | `border-color` | normal notification border |
+| `waybar/style.css` | active workspace, idle inhibitor on, bluetooth connected | accents |
+| `waybar/config.jsonc` | `clock > calendar > format > months`, `today` (background) | month title, today's date |
 
 ### red `#E8899E`
 | File | Setting | Purpose |
@@ -96,12 +108,14 @@ _not used yet_
 | `hypr/hyprlock.conf` | `input-field > fail_color`, `fail_text` | wrong password |
 | `foot/sakura-noir.ini` | `regular1`, `search-box-no-match` | ANSI red, search with no match |
 | `mako/config` | `[urgency=high] border-color` | critical notification border |
+| `waybar/style.css` | urgent workspace, battery critical | alerts |
 
 ### orange `#EBAA8A`
 | File | Setting | Purpose |
 |---|---|---|
 | `swaylock/config` | `ring-caps-lock-color` | Caps Lock on |
 | `hypr/hyprlock.conf` | `input-field > capslock_color` | Caps Lock on |
+| `waybar/style.css` | battery warning, performance profile | warnings |
 
 ### yellow `#E9CC9C`
 | File | Setting | Purpose |
@@ -114,6 +128,7 @@ _not used yet_
 |---|---|---|
 | `swaylock/config` | `key-hl-color` | key press flash |
 | `foot/sakura-noir.ini` | `regular2` | ANSI green |
+| `waybar/style.css` | battery charging, power-saver profile | good states |
 
 ### cyan `#94CCC8`
 | File | Setting | Purpose |
@@ -137,6 +152,8 @@ Colors still at an app default, to be replaced or kept on purpose.
 | File | Setting | Value | Note |
 |---|---|---|---|
 | `niri/config.kdl` | `layout > shadow > color` | `#0007` | niri default, shadow is off |
+
+waybar defines the palette once at the top of `style.css` (`@define-color`), so a tint change there is one line.
 
 ## Terminal-only shades
 
