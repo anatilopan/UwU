@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Sakura Noir
+Description=Login screen matching the hyprlock lock screen
+Type=sddm-theme
+Version=1.0
+Website=
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=sakura-noir
+Theme-API=2.0
+QtVersion=6

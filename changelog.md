@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `sddm/sakura-noir/`: SDDM login theme in Sakura Noir, same layout and background as the hyprlock lock screen; click the session name to switch between niri and Plasma; suspend, reboot and power off buttons;
 - `niri/config.kdl`: niri config (KDE layouts, flat mouse, tablet on `DP-3`, KDE-like shortcuts, waybar/mako/swaybg/swayidle/polkit at startup, rounded corners, Catppuccin focus ring), validated with `niri validate`;
 - `waybar/`: bar with niri workspaces, window title, clock, keyboard layout, volume, network, battery, tray;
 - `fuzzel/fuzzel.ini`, `mako/config`, `swaylock/config`: launcher, notifications and lock screen in Catppuccin Mocha;
@@ -46,6 +47,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `bash/bashrc`: Arch version: stops early for non-interactive shells, no Fedora `/etc/bashrc`, PATH folders only when they exist, plain Sakura Noir prompt until oh-my-posh is installed, shorter missing-tools warning;
+- `bash/bashrc.d/tools.sh`: `BAT_THEME=ansi`, colored man pages through bat, yazi `y` wrapper (cd to the folder yazi quits in);
+- `joe_omp.json`: Catppuccin colors replaced with Sakura Noir;
 - `waybar/`: floating bar in Sakura Noir; calendar tooltip on the clock (scroll for months, right click for year view); idle inhibitor, CPU, memory, bluetooth and power profile modules; click actions (pavucontrol, `nmtui`, `bluetui`, `btop`);
 - `theme/USAGE.md`: waybar colors logged;
 - `TODO.md`: remaining Arch steps split into sub-steps;

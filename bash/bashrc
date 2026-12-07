@@ -1,38 +1,41 @@
-# .bashrc - IT Manager / Python Dev Optimized
+# .bashrc - linked to ~/.bashrc, modules in ~/.bashrc.d/*.sh
 
-# 1. Global definitions
-[[ -f /etc/bashrc ]] && . /etc/bashrc
+# 1. Only for interactive shells (scp, rsync and scripts stop here)
+# Arch's /etc/bash.bashrc (title, bash-completion) is already loaded by bash itself
+[[ $- != *i* ]] && return
 
-# 2. Path Deduplication & Construction
+# 2. PATH: add each folder once, only if it exists
 paths=(
     "$HOME/.local/bin"
     "$HOME/bin"
     "$HOME/develop/flutter/bin"
     "$HOME/develop/android-studio/bin"
 )
-
 for p in "${paths[@]}"; do
-    [[ ":$PATH:" != *":$p:"* ]] && export PATH="$p:$PATH"
+    [[ -d $p && ":$PATH:" != *":$p:"* ]] && export PATH="$p:$PATH"
 done
+unset paths p
 
-# 3. Modular Sourcing (Aliases, Functions, etc.)
-# This will pick up ~/.bashrc.d/aliases.sh automatically
+# 3. Modules: history, options, tools, functions, and the local-only aliases.sh
 if [ -d ~/.bashrc.d ]; then
     for rc in ~/.bashrc.d/*.sh; do
         [[ -f "$rc" ]] && . "$rc"
     done
+    unset rc
 fi
 
-# 4. Tool Initializations (Dependencies)
+# 4. Optional language tools, only when installed
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 command -v pyenv &>/dev/null && eval "$(pyenv init - bash)"
+[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
-# 5. Shell Prompt
+# 5. Prompt: oh-my-posh, or a plain Sakura Noir prompt until it's installed
 if command -v oh-my-posh &>/dev/null; then
     eval "$(oh-my-posh init bash --config "$HOME/.config/oh-my-posh/joe_omp.json")"
+else
+    PS1='\[\e[38;2;232;166;200m\]\u\[\e[38;2;128;108;121m\]@\h \[\e[38;2;154;174;224m\]\w\[\e[0m\] \$ '
 fi
-[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 # 6. zoxide: `z <part-of-path>` jumps to frequently used dirs, `zi` picks with fzf
 # Must come after the prompt init, which would otherwise overwrite zoxide's PROMPT_COMMAND hook
@@ -40,14 +43,10 @@ if command -v zoxide &>/dev/null; then
     eval "$(zoxide init bash)"
 fi
 
-# 7. Startup reminder for tools or files this config expects but can't find
-if [[ $- == *i* ]]; then
-    missing=()
-    for tool in pyenv oh-my-posh zoxide fzf bat; do
-        command -v "$tool" &>/dev/null || missing+=("$tool")
-    done
-    [[ -f "$HOME/.cargo/env" ]] || missing+=("cargo")
-    [[ -f "$HOME/.bashrc.d/aliases.sh" ]] || missing+=("~/.bashrc.d/aliases.sh")
-    (( ${#missing[@]} )) && echo "⚠ bashrc: missing ${missing[*]} (run UwU/install.sh)"
-    unset missing tool
-fi
+# 7. Startup reminder for tools this config uses but can't find
+missing=()
+for tool in oh-my-posh zoxide fzf fd bat eza; do
+    command -v "$tool" &>/dev/null || missing+=("$tool")
+done
+(( ${#missing[@]} )) && echo "⚠ bashrc: missing ${missing[*]}"
+unset missing tool

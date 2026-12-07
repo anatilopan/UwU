@@ -21,6 +21,8 @@ Every use of a color is logged in `theme/USAGE.md`.
 - [x] fuzzel: Sakura Noir, 1px border radius 4, foot as terminal
 - [x] mako: Sakura Noir, border by urgency (low surface2, normal pink, high red + sticky)
 - [x] waybar: floating, Sakura Noir, urgent workspaces red, hover calendar, click actions (pavucontrol, nmtui, bluetui, btop)
+- [x] Login screen: SDDM theme `sddm/sakura-noir` (same look as hyprlock, session switch, power buttons), copied to `/usr/share/sddm/themes`, set in `/etc/sddm.conf.d/theme.conf`
+  - [ ] re-copy after a wallpaper change (the background is `~/.cache/hyprlock/lock.png`)
 
 ## Missing shell parts
 
@@ -61,20 +63,11 @@ Every use of a color is logged in `theme/USAGE.md`.
 
 ## Shell and CLI tools
 
-- [ ] Install the tools
-  - [ ] `bat`: `cat` with syntax highlighting
-  - [ ] `eza`: `ls` with icons, git status, tree view
-  - [ ] `tealdeer`: `tldr`, short examples for commands; run `tldr --update` once
-- [ ] Bash config from the repo (`bash/`)
-  - [ ] compare `bash/bashrc` with the current `~/.bashrc`, keep the yazi `y()` wrapper
-  - [ ] drop or install what it expects: pyenv, cargo, `~/.bashrc.d/aliases.sh`
-  - [ ] link `~/.bashrc`, `~/.bashrc.d`, `~/.inputrc`
-- [ ] oh-my-posh prompt
-  - [ ] install `oh-my-posh-bin` (AUR)
-  - [ ] recolor `joe_omp.json` to Sakura Noir
-  - [ ] link it to `~/.config/oh-my-posh/joe_omp.json`
+- [x] Install the tools: `bat`, `eza`, `tealdeer`, `bash-completion`
+- [x] Bash config from the repo: `bashrc` adapted for Arch, `~/.bashrc`, `~/.bashrc.d`, `~/.inputrc` linked; yazi `y()` moved to `tools.sh`, `j` loaded from the local `aliases.sh`
+- [x] oh-my-posh prompt: `oh-my-posh-bin` (AUR), `joe_omp.json` recolored to Sakura Noir and linked
 - [ ] Themes for terminal apps
-  - [ ] bat: `BAT_THEME=ansi` (follows the foot colors)
+  - [x] bat: `BAT_THEME=ansi` (follows the foot colors), colored man pages
   - [ ] btop: Sakura Noir theme, update `btop/btop.conf`, link it
   - [ ] Neovim: port from Catppuccin to Sakura Noir, link the config
   - [ ] yazi: Sakura Noir flavor (optional)

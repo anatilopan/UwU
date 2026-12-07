@@ -7,7 +7,7 @@ Locations name the setting rather than a line number, since line numbers shift.
 To find every use of a color across configs:
 
 ```bash
-grep -rniF 'E8A6C8' ~/.config/{niri,foot,waybar,fuzzel,mako,swaylock,hypr} ~/Projects/Git/UwU/hyprlock
+grep -rniF 'E8A6C8' ~/.config/{niri,foot,waybar,fuzzel,mako,swaylock,hypr} ~/Projects/Git/UwU/{hyprlock,sddm,joe_omp.json}
 ```
 
 Some apps write colors without `#` (foot, swaylock) or with an alpha suffix
@@ -20,6 +20,7 @@ Some apps write colors without `#` (foot, swaylock) or with an alpha suffix
 |---|---|---|
 | `hyprlock/lock-bg.sh` | `LINE_COLOR` | dark lines on the lock band edges |
 | `fuzzel/fuzzel.ini` | `selection-match` | matched letters in the highlighted entry |
+| `joe_omp.json` | path `folder_separator_icon` | separators between folders |
 
 ### mantle `#110E18`
 _not used yet_
@@ -36,6 +37,7 @@ _not used yet_
 | `mako/config` | `background-color` (`eb` alpha) | notification background |
 | `waybar/style.css` | `window#waybar` background (92%), tooltip, text on active/urgent workspace | bar background |
 | `waybar/config.jsonc` | `clock > calendar > format > today` (text) | today's date in the calendar |
+| `sddm/sakura-noir/Main.qml` | `c.base`, `c.boxFill` (`CC` alpha) | fallback background, password box fill |
 
 ### surface0 `#241E2C`
 _not used yet_
@@ -46,6 +48,7 @@ _not used yet_
 | `foot/sakura-noir.ini` | `regular0` | ANSI black |
 | `fuzzel/fuzzel.ini` | `selection-text` | text of the highlighted entry |
 | `waybar/style.css` | `#workspaces button:hover` color | text on hovered workspace |
+| `joe_omp.json` | path, executiontime, session background; edge glyphs | prompt bands |
 
 ### surface2 `#4A3F4B`
 | File | Setting | Purpose |
@@ -55,6 +58,7 @@ _not used yet_
 | `foot/sakura-noir.ini` | `selection-background` | selected text |
 | `mako/config` | `progress-color`, `[urgency=low] border-color` | progress bar, low-urgency border |
 | `waybar/style.css` | `window#waybar` and tooltip border | bar border |
+| `joe_omp.json` | git background | git band |
 
 ### overlay `#806C79`
 | File | Setting | Purpose |
@@ -64,6 +68,7 @@ _not used yet_
 | `fuzzel/fuzzel.ini` | `placeholder`, `counter` | placeholder text, match counter |
 | `waybar/style.css` | inactive workspaces, muted/offline/bluetooth off | dimmed modules |
 | `waybar/config.jsonc` | `clock > calendar > format > weeks` | week numbers |
+| `sddm/sakura-noir/Main.qml` | `c.overlay` | password placeholder |
 
 ### subtext `#C1A0AC`
 | File | Setting | Purpose |
@@ -73,6 +78,7 @@ _not used yet_
 | `mako/config` | `[urgency=low] text-color` | low-urgency text |
 | `waybar/style.css` | `#window`, `#workspaces button:hover` background | window title, workspace hover |
 | `waybar/config.jsonc` | `clock > calendar > format > weekdays` | weekday names |
+| `sddm/sakura-noir/Main.qml` | `c.subtext` | user, session and power icons |
 
 ### text `#F0D9E4`
 | File | Setting | Purpose |
@@ -84,8 +90,10 @@ _not used yet_
 | `mako/config` | `text-color` | notification text |
 | `waybar/style.css` | `window#waybar` color, tooltip label | bar text |
 | `waybar/config.jsonc` | `clock > calendar > format > days` | calendar days |
+| `sddm/sakura-noir/Main.qml` | `c.text` | clock, date, password dots, keyboard layout |
 
 ## Accents
+| `joe_omp.json` | git, executiontime foreground | branch, timer |
 
 ### pink `#E8A6C8`
 | File | Setting | Purpose |
@@ -99,6 +107,8 @@ _not used yet_
 | `mako/config` | `border-color` | normal notification border |
 | `waybar/style.css` | active workspace, idle inhibitor on, bluetooth connected | accents |
 | `waybar/config.jsonc` | `clock > calendar > format > months`, `today` (background) | month title, today's date |
+| `sddm/sakura-noir/Main.qml` | `c.pink` | password box outline, hover on session and icons |
+| `joe_omp.json` | os foreground | Arch icon |
 
 ### red `#E8899E`
 | File | Setting | Purpose |
@@ -109,6 +119,8 @@ _not used yet_
 | `foot/sakura-noir.ini` | `regular1`, `search-box-no-match` | ANSI red, search with no match |
 | `mako/config` | `[urgency=high] border-color` | critical notification border |
 | `waybar/style.css` | urgent workspace, battery critical | alerts |
+| `sddm/sakura-noir/Main.qml` | `c.red` | wrong password, power off hover |
+| `joe_omp.json` | status (exit code > 0), root | failed command, root ⚡ |
 
 ### orange `#EBAA8A`
 | File | Setting | Purpose |
@@ -116,6 +128,8 @@ _not used yet_
 | `swaylock/config` | `ring-caps-lock-color` | Caps Lock on |
 | `hypr/hyprlock.conf` | `input-field > capslock_color` | Caps Lock on |
 | `waybar/style.css` | battery warning, performance profile | warnings |
+| `sddm/sakura-noir/Main.qml` | `c.orange` | Caps Lock on (outline and label) |
+| `joe_omp.json` | git staging | staged changes |
 
 ### yellow `#E9CC9C`
 | File | Setting | Purpose |
@@ -141,6 +155,8 @@ _not used yet_
 | `swaylock/config` | `ring-ver-color` | verifying password |
 | `hypr/hyprlock.conf` | `input-field > check_color` | verifying password |
 | `foot/sakura-noir.ini` | `regular4`, `urls`, `scrollback-indicator` | ANSI blue, links |
+| `sddm/sakura-noir/Main.qml` | `c.blue` | checking password |
+| `joe_omp.json` | path, session, time, status foreground | path, clock, prompt icon |
 
 ### lavender `#C3A8E6`
 _not used yet_
@@ -153,7 +169,7 @@ Colors still at an app default, to be replaced or kept on purpose.
 |---|---|---|---|
 | `niri/config.kdl` | `layout > shadow > color` | `#0007` | niri default, shadow is off |
 
-waybar defines the palette once at the top of `style.css` (`@define-color`), so a tint change there is one line.
+waybar (`@define-color`) and the SDDM theme (`QtObject c`) define the palette once at the top, so a tint change there is one line. Qt writes alpha first: `#CC16131F`.
 
 ## Terminal-only shades
 

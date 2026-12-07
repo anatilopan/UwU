@@ -27,3 +27,21 @@ elif command -v xclip &>/dev/null; then
     alias c='xclip -sel clip'
     alias v='xclip -o -sel clip'
 fi
+
+# --- bat: cat with syntax highlighting; `ansi` follows the terminal (Sakura Noir) colors ---
+if command -v bat &>/dev/null; then
+    export BAT_THEME=ansi
+    alias man='MANPAGER="sh -c '\''col -bx | bat -l man -p'\''" man'   # colored man pages
+fi
+
+# --- yazi: `y` opens the file manager and cds to where you quit it ---
+if command -v yazi &>/dev/null; then
+    y() {
+        local tmp cwd
+        tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+        yazi "$@" --cwd-file="$tmp"
+        IFS= read -r -d '' cwd < "$tmp"
+        [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+        rm -f -- "$tmp"
+    }
+fi
