@@ -64,6 +64,10 @@ Every use of a color is logged in `theme/USAGE.md`.
   - [x] start it from niri (`menu.sh nightlight on`)
   - [x] waybar toggle in the drawer (moon on, sun off)
 - [x] `cliphist`: clipboard history through fuzzel (`menu.sh clipboard`, Mod+Alt+V)
+- [ ] display switch like Windows (Super+P / Fn+F8, `menu.sh display`)
+  - [x] laptop only / duplicate / extend / second screen only in fuzzel
+  - [ ] test with the Dell monitor plugged in
+  - [ ] install `wl-mirror` for duplicate
 
 ## Shell and CLI tools
 

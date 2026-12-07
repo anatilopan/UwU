@@ -6,6 +6,7 @@
 #   menu.sh clipboard   clipboard history (cliphist), picked entry is copied again
 #   menu.sh emoji       emoji picker (rofimoji), types the emoji into the focused window
 #   menu.sh nightlight [on|toggle|status]  warm screen in the evening (wlsunset)
+#   menu.sh display     laptop only / duplicate / extend / second screen only (Super+P, Fn+F8)
 # Linked through ~/.config/waybar -> UwU/waybar.
 
 pick() {  # pick <placeholder> <lines> : choose one line from stdin
@@ -68,6 +69,38 @@ nightlight() {
     esac
 }
 
+display() {
+    # Like Super+P on Windows. niri keeps the change until the next login or until the
+    # output blocks in niri/config.kdl change. Outputs are turned on before others are
+    # turned off, so there is always a screen. If one stays black: Super+P, Enter
+    # (the first entry, laptop only, needs no looking).
+    local laptop=eDP-1 ext choice
+    ext=$(niri msg --json outputs | jq -r --arg l "$laptop" 'keys[] | select(. != $l)' | head -n1)
+    if [ -z "$ext" ]; then
+        niri msg output "$laptop" on
+        notify-send -a display "No external monitor" "Only the laptop screen is connected"
+        return
+    fi
+    choice=$(label "$(printf '%s\n' "  Laptop only" "  Duplicate" "  Extend" \
+        "  Second screen only" | pick display 4)")
+    [ -n "$choice" ] || return
+    pkill -x wl-mirror   # stop duplicating when switching to anything else
+    case "$choice" in
+        "Laptop only")        niri msg output "$laptop" on; niri msg output "$ext" off ;;
+        Extend)               niri msg output "$laptop" on; niri msg output "$ext" on ;;
+        "Second screen only") niri msg output "$ext" on;    niri msg output "$laptop" off ;;
+        Duplicate)
+            # niri has no mirroring of its own: wl-mirror shows the laptop screen
+            # fullscreen on the external one
+            niri msg output "$laptop" on; niri msg output "$ext" on
+            if command -v wl-mirror >/dev/null; then
+                setsid -f wl-mirror --fullscreen-output "$ext" "$laptop" >/dev/null 2>&1
+            else
+                notify-send -a display "Duplicate needs wl-mirror" "sudo pacman -S wl-mirror"
+            fi ;;
+    esac
+}
+
 start() {
     case "$(label "$(printf '%s\n' "  Apps" "  Files" "  Settings" \
         "  Clipboard" "  Emoji" "  Screenshot" "  Power" | pick menu 7)")" in
@@ -84,5 +117,6 @@ start() {
 case "${1:-start}" in
     start|power|screenshot|clipboard|emoji) "${1:-start}" ;;
     nightlight) nightlight "$2" ;;
+    display)    display ;;
     *) echo "usage: menu.sh [power|screenshot|clipboard|emoji|nightlight on|toggle|status]" >&2; exit 1 ;;
 esac

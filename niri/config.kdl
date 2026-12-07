@@ -671,6 +671,10 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
+    // display switch like Windows: laptop only / duplicate / extend / second screen only.
+    // Fn+F8 on the Latitude sends Super+P; XF86Display in case a keyboard sends that instead
+    Mod+P       hotkey-overlay-title="Display switch" { spawn-sh "~/.config/waybar/menu.sh display"; }
+    XF86Display { spawn-sh "~/.config/waybar/menu.sh display"; }
 
     // keyboard layout switch
     Mod+Alt+K { switch-layout "next"; }
