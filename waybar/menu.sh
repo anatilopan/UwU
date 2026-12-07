@@ -5,6 +5,7 @@
 #   menu.sh screenshot  region / screen / window / screen in 5 s / open folder
 #   menu.sh clipboard   clipboard history (cliphist), picked entry is copied again
 #   menu.sh emoji       emoji picker (rofimoji), types the emoji into the focused window
+#   menu.sh nightlight [on|toggle|status]  warm screen in the evening (wlsunset)
 # Linked through ~/.config/waybar -> UwU/waybar.
 
 pick() {  # pick <placeholder> <lines> : choose one line from stdin
@@ -49,6 +50,24 @@ emoji() {
     rofimoji --selector fuzzel --typer wtype --clipboarder wl-copy
 }
 
+# Night light: warm from sunset to sunrise. Fixed times instead of a location, so no
+# coordinates end up in the repo. 6500K = normal daylight, 4000K = warm at night.
+NIGHT_ARGS=(-S 07:00 -s 20:00 -T 6500 -t 4000)
+
+nightlight() {
+    case "${1:-toggle}" in
+        on)     pgrep -x wlsunset >/dev/null || exec wlsunset "${NIGHT_ARGS[@]}" ;;
+        toggle) if pgrep -x wlsunset >/dev/null; then pkill -x wlsunset
+                else setsid -f wlsunset "${NIGHT_ARGS[@]}" >/dev/null 2>&1; fi
+                pkill -RTMIN+8 waybar ;;   # refresh the bar icon now
+        status) if pgrep -x wlsunset >/dev/null; then
+                    echo '{"alt":"on","class":"on","tooltip":"night light on (click: off)"}'
+                else
+                    echo '{"alt":"off","class":"off","tooltip":"night light off (click: on)"}'
+                fi ;;
+    esac
+}
+
 start() {
     case "$(label "$(printf '%s\n' "  Apps" "  Files" "  Settings" \
         "  Clipboard" "  Emoji" "  Screenshot" "  Power" | pick menu 7)")" in
@@ -64,5 +83,6 @@ start() {
 
 case "${1:-start}" in
     start|power|screenshot|clipboard|emoji) "${1:-start}" ;;
-    *) echo "usage: menu.sh [power|screenshot|clipboard|emoji]" >&2; exit 1 ;;
+    nightlight) nightlight "$2" ;;
+    *) echo "usage: menu.sh [power|screenshot|clipboard|emoji|nightlight on|toggle|status]" >&2; exit 1 ;;
 esac

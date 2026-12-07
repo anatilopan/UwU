@@ -105,7 +105,6 @@ _not used yet_
 | `waybar/style.css` | `window#waybar` color, tooltip label | bar text |
 | `waybar/config.jsonc` | `clock > calendar > format > days` | calendar days |
 | `sddm/sakura-noir/Main.qml` | `c.text` | clock, date, password dots, keyboard layout |
-| `waybar/style.css` | `#custom-menu:hover` | Arch button hover |
 | `btop/themes/sakura-noir.theme` | `main_fg`, `title`, `selected_fg` | btop text |
 | `plymouth/sakura-noir/sakura-noir.script` | `display_password_callback` | password prompt |
 | `niri/splash.py` | `label` color | splash clock and date |
@@ -127,7 +126,8 @@ _not used yet_
 | `waybar/config.jsonc` | `clock > calendar > format > months`, `today` (background) | month title, today's date |
 | `sddm/sakura-noir/Main.qml` | `c.pink` | password box outline, hover on session and icons |
 | `joe_omp.json` | os foreground | Arch icon |
-| `waybar/style.css` | `#custom-menu`, arrow and tool hover, `#taskbar button.active` (25%) | Arch button, hovers, focused window icon |
+| `waybar/style.css` | arrow, tool and night light hover, `#taskbar button.active` (25%) | hovers, focused window icon |
+| `waybar/sakura.png` | `sakura.svg` petals (stamens red) | start menu button |
 | `btop/themes/sakura-noir.theme` | `hi_fg`, `upload_end` | shortcut letters, upload graph top |
 | `niri/config.kdl` | `recent-windows > highlight > active-color` | Alt+Tab selection |
 | `plymouth/sakura-noir/` images | `sakura.svg` petals -> `logo.png`, `fill.png` | boot blossom, progress fill |
@@ -155,6 +155,7 @@ _not used yet_
 | `swaylock/config` | `ring-caps-lock-color` | Caps Lock on |
 | `hypr/hyprlock.conf` | `input-field > capslock_color` | Caps Lock on |
 | `waybar/style.css` | battery warning, performance profile | warnings |
+| `waybar/style.css` | `#custom-nightlight.on` | night light on |
 | `sddm/sakura-noir/Main.qml` | `c.orange` | Caps Lock on (outline and label) |
 | `joe_omp.json` | git staging | staged changes |
 | `btop/themes/sakura-noir.theme` | `used_start`, `upload_start` | memory used, upload graph |

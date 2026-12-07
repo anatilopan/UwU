@@ -63,7 +63,7 @@ tooltip label { color: @text; }
 /* modules stacked top to bottom: space above/below instead of left/right */
 #clock, #idle_inhibitor, #language, #cpu, #memory,
 #pulseaudio, #network, #bluetooth, #power-profiles-daemon, #battery, #tray,
-#custom-tray-toggle, #custom-screenshot, #custom-clipboard, #custom-emoji, #custom-power {
+#custom-tray-toggle, #custom-screenshot, #custom-clipboard, #custom-emoji, #custom-nightlight, #custom-power {
     padding: 6px 0;
 }
 
@@ -71,37 +71,40 @@ tooltip label { color: @text; }
    Not on the first drawer item or the arrow, so nothing hangs above the top entry */
 #language, #cpu, #memory, #bluetooth, #power-profiles-daemon, #tray,
 #pulseaudio, #network, #battery,
-#custom-screenshot, #custom-clipboard, #custom-emoji, #custom-power {
+#custom-screenshot, #custom-clipboard, #custom-emoji, #custom-nightlight, #custom-power {
     border-top: 1px solid alpha(@surface2, 0.6);
 }
 #idle_inhibitor, #language, #cpu, #memory, #bluetooth, #power-profiles-daemon, #tray,
 #custom-tray-toggle, #pulseaudio, #network, #battery,
-#custom-screenshot, #custom-clipboard, #custom-emoji, #custom-power {
+#custom-screenshot, #custom-clipboard, #custom-emoji, #custom-nightlight, #custom-power {
     margin: 0 6px;
 }
 
-/* Arch button on top, with a rule under it */
-/* logo sits 1.5px left of its cell (measured): 3px extra on the left */
-#custom-menu {
-    min-width: 19px;
-    padding-left: 3px;
-    font-size: 16px;
-    color: @pink;
+/* sakura button on top (image module, waybar/sakura.png), with a rule under it */
+#image.menu {
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
     padding-top: 8px;
     padding-bottom: 6px;
     margin: 0 6px 4px;
     border-bottom: 1px solid alpha(@surface2, 0.6);
 }
-#custom-menu:hover { color: @text; }
+#image.menu:hover { opacity: 0.75; }
 /* single-glyph buttons: GTK shrinks them to the glyph and pushes them left,
    so give them the full entry width (34 inner - 2x6 margin) */
 #custom-screenshot, #custom-clipboard, #custom-emoji, #custom-power { min-width: 24px; }
 #custom-power { margin-bottom: 4px; }
 #custom-power:hover { color: @red; }
 #custom-screenshot:hover, #custom-clipboard:hover, #custom-emoji:hover { color: @pink; }
-/* min-width = 34 inner - 2x6 margin, same reason as the workspace buttons */
-/* the arrow glyphs sit 1.5px left of their cell (measured), so 3px extra on the left */
-#custom-tray-toggle, #custom-windows-toggle { min-width: 19px; padding-left: 3px; color: @overlay; }
+/* full entry width 24px like the other single-glyph buttons, so their rules match (measured) */
+#custom-tray-toggle, #custom-windows-toggle { min-width: 24px; color: @overlay; }
+#custom-nightlight { min-width: 24px; color: @overlay; }
+#custom-nightlight.on { color: @orange; }
+#custom-nightlight:hover { color: @pink; }
 #custom-tray-toggle:hover, #custom-windows-toggle:hover { color: @pink; }
 #custom-windows-toggle {
     padding-top: 6px;

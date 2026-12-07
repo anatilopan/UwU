@@ -58,11 +58,11 @@ Every use of a color is logged in `theme/USAGE.md`.
   - [ ] start `swayosd-server` from niri
   - [ ] point the XF86 volume / brightness keys at `swayosd-client`
   - [ ] style it in Sakura Noir, log colors in `theme/USAGE.md`
-- [ ] `wlsunset`: night light
-  - [ ] install `wlsunset`
-  - [ ] pick fixed times (`-S` / `-s`) or location (`-l` / `-L`)
-  - [ ] start it from niri
-  - [ ] optional: waybar toggle
+- [x] `wlsunset`: night light
+  - [x] install `wlsunset`
+  - [x] fixed times, warm 20:00-07:00 (no location in a public repo)
+  - [x] start it from niri (`menu.sh nightlight on`)
+  - [x] waybar toggle in the drawer (moon on, sun off)
 - [x] `cliphist`: clipboard history through fuzzel (`menu.sh clipboard`, Mod+Alt+V)
 
 ## Shell and CLI tools

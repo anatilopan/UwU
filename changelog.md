@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `waybar/`: night light toggle in the drawer (`menu.sh nightlight`, wlsunset warm from 20:00 to 07:00, started from niri); start menu button is now a cherry blossom (`waybar/sakura.png`) instead of the Arch logo;
 - `plymouth/sakura-noir/`: Plymouth boot and resume splash: pink cherry blossom (`sakura.svg`), progress line, messages and password prompt in the palette;
 - `niri/splash.py`: after-login splash on every monitor (GTK layer shell): lock image, clock and date like the login screen, a pink line filling up, fades out after 2 s;
 - `kde/SakuraNoir.colors`: KDE color scheme generated from `theme/palette.json` (pink selection, `base` windows, `mantle` views), used by Qt apps in both sessions and turned into GTK colors by Plasma;
@@ -54,6 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `waybar/style.css`: drawer arrows, start menu button and the lines between entries centered on the bar (same 5px gap on both sides of every line);
 - `niri/config.kdl`: splash first in autostart, Bibata Modern Classic cursor;
 - `install.sh`: link for `session-splash`;
 - `niri/config.kdl`: Arch version replaces the Fedora one: `us,ro` layouts with Mod+Alt+K, fcitx5, gaps 8 and 1px Sakura Noir border, hyprlock via `loginctl lock-session` + swayidle, `lock-bg`, cliphist, menu keybinds (Mod+Alt+V/E/P, Shift+Print), Alt+Tab switcher with pink highlight, monitor `output` blocks;

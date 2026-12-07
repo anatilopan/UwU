@@ -14,16 +14,18 @@
     "margin-bottom": 8,
     "margin-left": 8,
 
-    "modules-left": ["custom/menu", "niri/workspaces", "group/windows"],
+    "modules-left": ["image#menu", "niri/workspaces", "group/windows"],
     "modules-center": ["clock"],
     "modules-right": ["group/drawer", "pulseaudio", "network", "battery", "custom/power"],
 
-    // start menu (like KDE's Application Launcher): click = menu.sh in fuzzel,
-    // right click = straight to the app list
-    "custom/menu": {
-        "format": "",
-        "align": 0.5,
-        "tooltip-format": "menu (right click: apps)",
+    // start menu (like KDE's Application Launcher), shown as the sakura blossom:
+    // click = menu.sh in fuzzel, right click = straight to the app list.
+    // exec prints the image path, so ~ is expanded by the shell, not written into the repo
+    "image#menu": {
+        "exec": "echo $HOME/.config/waybar/sakura.png",
+        "interval": 86400,
+        "size": 18,
+        "tooltip": false,
         "on-click": "~/.config/waybar/menu.sh",
         "on-click-right": "fuzzel"
     },
@@ -168,7 +170,7 @@
         },
         "modules": [
             "custom/tray-toggle",
-            "custom/screenshot", "custom/clipboard", "custom/emoji",
+            "custom/screenshot", "custom/clipboard", "custom/emoji", "custom/nightlight",
             "idle_inhibitor", "niri/language", "cpu", "memory",
             "bluetooth", "power-profiles-daemon", "tray"
         ]
@@ -197,6 +199,16 @@
         "align": 0.5,
         "tooltip-format": "emoji",
         "on-click": "~/.config/waybar/menu.sh emoji"
+    },
+    // night light toggle: moon = warm screen on, sun = off
+    "custom/nightlight": {
+        "exec": "~/.config/waybar/menu.sh nightlight status",
+        "return-type": "json",
+        "interval": 30,
+        "signal": 8,
+        "format": "{icon}",
+        "format-icons": { "on": "", "off": "" },
+        "on-click": "~/.config/waybar/menu.sh nightlight toggle"
     },
     // always visible at the very bottom
     "custom/power": {
