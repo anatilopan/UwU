@@ -51,6 +51,9 @@ links=(
     "foot/foot.ini"         "$HOME/.config/foot/foot.ini"
     "foot/sakura-noir.ini"  "$HOME/.config/foot/sakura-noir.ini"
     "environment.d/im.conf" "$HOME/.config/environment.d/im.conf"
+    "environment.d/qt.conf" "$HOME/.config/environment.d/qt.conf"
+    # then: plasma-apply-colorscheme SakuraNoir, and pick it once in Plasma for GTK
+    "kde/SakuraNoir.colors" "$HOME/.local/share/color-schemes/SakuraNoir.colors"
     # niri desktop
     "niri/config.kdl"       "$HOME/.config/niri/config.kdl"
     "waybar"                "$HOME/.config/waybar"

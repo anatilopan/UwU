@@ -184,6 +184,14 @@ _not used yet_
 |---|---|---|
 | `btop/themes/sakura-noir.theme` | `proc_misc`, `download_end` | process extras, download graph top |
 
+## Generated files
+
+`kde/SakuraNoir.colors` (KDE / Qt, and GTK through Plasma) is built from `palette.json` by a short
+script and uses most palette colors: windows `base`, views `mantle`, headers `mantle`, buttons `surface0`,
+selection `pink` with `base` text, text `text` / `subtext`, links `blue` / `lavender`, states
+`red` / `orange` / `green`. After a palette change, regenerate it rather than editing it by hand,
+then run `plasma-apply-colorscheme SakuraNoir` (switch to another scheme first if it says nothing changed).
+
 ## Not from the palette
 
 Colors still at an app default, to be replaced or kept on purpose.

@@ -75,7 +75,9 @@ Every use of a color is logged in `theme/USAGE.md`.
 ## Desktop polish
 
 - [ ] niri shadow (optional)
-- [ ] GTK / Qt apps (dolphin, pavucontrol, ...): dark theme with the pink accent
+- [x] GTK / Qt apps: `kde/SakuraNoir.colors` (KDE scheme from the palette), `environment.d/qt.conf` (KDE platform theme on niri), breeze-dark icons, `color-scheme prefer-dark` for portal/GTK4/browsers
+  - [ ] GTK colors: log into Plasma once, System Settings > Colors > Sakura Noir > Apply (writes `~/.config/gtk-{3,4}.0/colors.css`)
+  - [ ] check Dolphin, pavucontrol, Floorp after re-login; tweak header/button shades if needed
 - [ ] Better wallpaper: landscape, 1920x1080 or larger
 
 ## Repo

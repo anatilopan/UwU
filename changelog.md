@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kde/SakuraNoir.colors`: KDE color scheme generated from `theme/palette.json` (pink selection, `base` windows, `mantle` views), used by Qt apps in both sessions and turned into GTK colors by Plasma;
+- `environment.d/qt.conf`: Qt apps on niri use the KDE platform theme, so they follow `kdeglobals` like in Plasma;
 - `foot/foot.ini`, `environment.d/im.conf` (fcitx5 for Japanese input), `systemd/user/pam-kwallet-init.service` (unlocks KWallet on niri, so apps using the secret service stay signed in): moved from the live system into the repo;
 - `btop/themes/sakura-noir.theme`: btop theme in Sakura Noir (load graphs green -> yellow -> red, box borders like niri);
 - `waybar/menu.sh`: start menu, power, screenshot, clipboard history (cliphist) and emoji (rofimoji) menus in fuzzel; risky power actions ask first;
