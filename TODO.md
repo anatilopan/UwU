@@ -27,6 +27,10 @@ Every use of a color is logged in `theme/USAGE.md`.
 - [x] Login screen: SDDM theme `sddm/sakura-noir` (same look as hyprlock, session switch, power buttons), copied to `/usr/share/sddm/themes`, set in `/etc/sddm.conf.d/theme.conf`
   - [ ] re-copy after a wallpaper change (the background is `~/.cache/hyprlock/lock.png`)
 
+- [x] Cursor: Bibata Modern Classic (AUR `bibata-cursor-theme-bin`) in niri `cursor {}`, gsettings, `kcminputrc`, SDDM
+- [x] Boot screen: Plymouth theme `plymouth/sakura-noir` (cherry blossom, progress line), `plymouth` hook, `quiet splash`, boot menu hidden (`timeout 0`, hold Space)
+- [x] After-login splash: `niri/splash.py` (lock image, clock, date, filling line, fade out), first in niri autostart
+
 ## Missing shell parts
 
 ### Essentials (with the keybinds/autostart step)

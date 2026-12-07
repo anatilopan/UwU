@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Sakura Noir
+Description=Pink cherry blossom and a thin progress line on the Sakura Noir background
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/sakura-noir
+ScriptFile=/usr/share/plymouth/themes/sakura-noir/sakura-noir.script

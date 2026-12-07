@@ -279,6 +279,15 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
+// After-login splash (niri/splash.py): first, so it covers the desktop while the rest starts.
+spawn-sh-at-startup "~/.local/bin/session-splash"
+
+// Mouse cursor for niri and the apps it starts (sets XCURSOR_THEME / XCURSOR_SIZE).
+cursor {
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 24
+}
+
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 

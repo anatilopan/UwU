@@ -7,9 +7,10 @@ Locations name the setting rather than a line number, since line numbers shift.
 To find every use of a color across configs:
 
 ```bash
-grep -rniF 'E8A6C8' ~/.config/{niri,foot,waybar,fuzzel,mako,swaylock,hypr} ~/Projects/Git/UwU/{hyprlock,sddm,btop,joe_omp.json}
+grep -rniF 'E8A6C8' ~/.config/{niri,foot,waybar,fuzzel,mako,swaylock,hypr} ~/Projects/Git/UwU/{hyprlock,sddm,btop,plymouth,niri,joe_omp.json}
 ```
 
+Plymouth scripts use 0..1 floats (`#16131F` = 0.086, 0.075, 0.122), so search those by name.
 Some apps write colors without `#` (foot, swaylock) or with an alpha suffix
 (`RRGGBBAA`), so search for the six hex digits only.
 
@@ -39,6 +40,8 @@ _not used yet_
 | `waybar/config.jsonc` | `clock > calendar > format > today` (text) | today's date in the calendar |
 | `sddm/sakura-noir/Main.qml` | `c.base`, `c.boxFill` (`CC` alpha) | fallback background, password box fill |
 | `btop/themes/sakura-noir.theme` | `main_bg` (unused, `theme_background = false`) | btop background |
+| `plymouth/sakura-noir/sakura-noir.script` | `SetBackgroundTopColor/BottomColor` (as 0..1 floats) | boot screen background |
+| `niri/splash.py` | `window` background | splash fallback background |
 
 ### surface0 `#241E2C`
 _not used yet_
@@ -63,6 +66,8 @@ _not used yet_
 | `joe_omp.json` | git background | git band |
 | `waybar/style.css` | rules between entries (60%) | lines between bar entries |
 | `btop/themes/sakura-noir.theme` | `selected_bg`, `*_box`, `div_line`, `free/cached/available_start` | selected row, box borders, low end of memory gradients |
+| `plymouth/sakura-noir/` images | `track.png` | boot progress track |
+| `niri/splash.py` | `progressbar trough` | splash progress track |
 
 ### overlay `#806C79`
 | File | Setting | Purpose |
@@ -87,6 +92,7 @@ _not used yet_
 | `sddm/sakura-noir/Main.qml` | `c.subtext` | user, session and power icons |
 | `waybar/style.css` | `#taskbar button:hover` (25%) | hovered window icon |
 | `btop/themes/sakura-noir.theme` | `graph_text` | text on graphs |
+| `plymouth/sakura-noir/sakura-noir.script` | `message_callback` | boot messages (fsck etc.) |
 
 ### text `#F0D9E4`
 | File | Setting | Purpose |
@@ -101,6 +107,8 @@ _not used yet_
 | `sddm/sakura-noir/Main.qml` | `c.text` | clock, date, password dots, keyboard layout |
 | `waybar/style.css` | `#custom-menu:hover` | Arch button hover |
 | `btop/themes/sakura-noir.theme` | `main_fg`, `title`, `selected_fg` | btop text |
+| `plymouth/sakura-noir/sakura-noir.script` | `display_password_callback` | password prompt |
+| `niri/splash.py` | `label` color | splash clock and date |
 
 ## Accents
 | `joe_omp.json` | git, executiontime foreground | branch, timer |
@@ -122,6 +130,8 @@ _not used yet_
 | `waybar/style.css` | `#custom-menu`, arrow and tool hover, `#taskbar button.active` (25%) | Arch button, hovers, focused window icon |
 | `btop/themes/sakura-noir.theme` | `hi_fg`, `upload_end` | shortcut letters, upload graph top |
 | `niri/config.kdl` | `recent-windows > highlight > active-color` | Alt+Tab selection |
+| `plymouth/sakura-noir/` images | `sakura.svg` petals -> `logo.png`, `fill.png` | boot blossom, progress fill |
+| `niri/splash.py` | `progressbar progress` | splash progress fill |
 
 ### red `#E8899E`
 | File | Setting | Purpose |
@@ -137,6 +147,7 @@ _not used yet_
 | `waybar/style.css` | `#custom-power:hover` | power button hover |
 | `btop/themes/sakura-noir.theme` | `cpu_end`, `process_end`, `temp_end`, `used_end` | high load / hot / memory full |
 | `niri/config.kdl` | `recent-windows > highlight > urgent-color` | Alt+Tab urgent windows |
+| `plymouth/sakura-noir/` images | `sakura.svg` stamens | blossom center |
 
 ### orange `#EBAA8A`
 | File | Setting | Purpose |

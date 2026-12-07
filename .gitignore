@@ -1,2 +1,5 @@
 # Personal paths and project shortcuts, kept local only
 bash/bashrc.d/aliases.sh
+
+# Python bytecode
+__pycache__/

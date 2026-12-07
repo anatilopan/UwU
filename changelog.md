@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `plymouth/sakura-noir/`: Plymouth boot and resume splash: pink cherry blossom (`sakura.svg`), progress line, messages and password prompt in the palette;
+- `niri/splash.py`: after-login splash on every monitor (GTK layer shell): lock image, clock and date like the login screen, a pink line filling up, fades out after 2 s;
 - `kde/SakuraNoir.colors`: KDE color scheme generated from `theme/palette.json` (pink selection, `base` windows, `mantle` views), used by Qt apps in both sessions and turned into GTK colors by Plasma;
 - `environment.d/qt.conf`: Qt apps on niri use the KDE platform theme, so they follow `kdeglobals` like in Plasma;
 - `foot/foot.ini`, `environment.d/im.conf` (fcitx5 for Japanese input), `systemd/user/pam-kwallet-init.service` (unlocks KWallet on niri, so apps using the secret service stay signed in): moved from the live system into the repo;
@@ -52,6 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `niri/config.kdl`: splash first in autostart, Bibata Modern Classic cursor;
+- `install.sh`: link for `session-splash`;
 - `niri/config.kdl`: Arch version replaces the Fedora one: `us,ro` layouts with Mod+Alt+K, fcitx5, gaps 8 and 1px Sakura Noir border, hyprlock via `loginctl lock-session` + swayidle, `lock-bg`, cliphist, menu keybinds (Mod+Alt+V/E/P, Shift+Print), Alt+Tab switcher with pink highlight, monitor `output` blocks;
 - `install.sh`: links for the btop theme, foot, hyprlock, `lock-bg`, `environment.d` and the KWallet user service;
 - `waybar/`: vertical bar on the left (8px from the edges like niri gaps): Arch start-menu button, workspaces, click-to-open drawers for open windows and for tools/stats/tray, clock written along the bar, volume/wifi/battery/power always visible, value under each icon; JetBrains Mono Nerd Font Propo so icons center; window title removed;

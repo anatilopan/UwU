@@ -62,6 +62,7 @@ links=(
     "swaylock/config"       "$HOME/.config/swaylock/config"
     "hyprlock/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf"
     "hyprlock/lock-bg.sh"   "$HOME/.local/bin/lock-bg"
+    "niri/splash.py"        "$HOME/.local/bin/session-splash"
     # unlocks KWallet on niri; enable once: systemctl --user enable pam-kwallet-init.service
     "systemd/user/pam-kwallet-init.service" "$HOME/.config/systemd/user/pam-kwallet-init.service"
 )
