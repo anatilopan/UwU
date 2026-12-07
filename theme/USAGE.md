@@ -7,7 +7,7 @@ Locations name the setting rather than a line number, since line numbers shift.
 To find every use of a color across configs:
 
 ```bash
-grep -rniF 'E8A6C8' ~/.config/{niri,foot,waybar,fuzzel,mako,swaylock,hypr} ~/Projects/Git/UwU/{hyprlock,sddm,joe_omp.json}
+grep -rniF 'E8A6C8' ~/.config/{niri,foot,waybar,fuzzel,mako,swaylock,hypr} ~/Projects/Git/UwU/{hyprlock,sddm,btop,joe_omp.json}
 ```
 
 Some apps write colors without `#` (foot, swaylock) or with an alpha suffix
@@ -38,6 +38,7 @@ _not used yet_
 | `waybar/style.css` | `window#waybar` background (92%), tooltip, text on active/urgent workspace | bar background |
 | `waybar/config.jsonc` | `clock > calendar > format > today` (text) | today's date in the calendar |
 | `sddm/sakura-noir/Main.qml` | `c.base`, `c.boxFill` (`CC` alpha) | fallback background, password box fill |
+| `btop/themes/sakura-noir.theme` | `main_bg` (unused, `theme_background = false`) | btop background |
 
 ### surface0 `#241E2C`
 _not used yet_
@@ -49,6 +50,7 @@ _not used yet_
 | `fuzzel/fuzzel.ini` | `selection-text` | text of the highlighted entry |
 | `waybar/style.css` | `#workspaces button:hover` color | text on hovered workspace |
 | `joe_omp.json` | path, executiontime, session background; edge glyphs | prompt bands |
+| `btop/themes/sakura-noir.theme` | `meter_bg` | empty part of meters |
 
 ### surface2 `#4A3F4B`
 | File | Setting | Purpose |
@@ -59,6 +61,8 @@ _not used yet_
 | `mako/config` | `progress-color`, `[urgency=low] border-color` | progress bar, low-urgency border |
 | `waybar/style.css` | `window#waybar` and tooltip border | bar border |
 | `joe_omp.json` | git background | git band |
+| `waybar/style.css` | rules between entries (60%) | lines between bar entries |
+| `btop/themes/sakura-noir.theme` | `selected_bg`, `*_box`, `div_line`, `free/cached/available_start` | selected row, box borders, low end of memory gradients |
 
 ### overlay `#806C79`
 | File | Setting | Purpose |
@@ -69,6 +73,8 @@ _not used yet_
 | `waybar/style.css` | inactive workspaces, muted/offline/bluetooth off | dimmed modules |
 | `waybar/config.jsonc` | `clock > calendar > format > weeks` | week numbers |
 | `sddm/sakura-noir/Main.qml` | `c.overlay` | password placeholder |
+| `waybar/style.css` | `#custom-tray-toggle`, `#custom-windows-toggle` | drawer arrows |
+| `btop/themes/sakura-noir.theme` | `inactive_fg` | inactive text |
 
 ### subtext `#C1A0AC`
 | File | Setting | Purpose |
@@ -76,9 +82,11 @@ _not used yet_
 | `foot/sakura-noir.ini` | `regular7` | ANSI white |
 | `fuzzel/fuzzel.ini` | `selection` | highlighted entry |
 | `mako/config` | `[urgency=low] text-color` | low-urgency text |
-| `waybar/style.css` | `#window`, `#workspaces button:hover` background | window title, workspace hover |
+| `waybar/style.css` | `#workspaces button:hover` background | workspace hover |
 | `waybar/config.jsonc` | `clock > calendar > format > weekdays` | weekday names |
 | `sddm/sakura-noir/Main.qml` | `c.subtext` | user, session and power icons |
+| `waybar/style.css` | `#taskbar button:hover` (25%) | hovered window icon |
+| `btop/themes/sakura-noir.theme` | `graph_text` | text on graphs |
 
 ### text `#F0D9E4`
 | File | Setting | Purpose |
@@ -91,6 +99,8 @@ _not used yet_
 | `waybar/style.css` | `window#waybar` color, tooltip label | bar text |
 | `waybar/config.jsonc` | `clock > calendar > format > days` | calendar days |
 | `sddm/sakura-noir/Main.qml` | `c.text` | clock, date, password dots, keyboard layout |
+| `waybar/style.css` | `#custom-menu:hover` | Arch button hover |
+| `btop/themes/sakura-noir.theme` | `main_fg`, `title`, `selected_fg` | btop text |
 
 ## Accents
 | `joe_omp.json` | git, executiontime foreground | branch, timer |
@@ -102,13 +112,16 @@ _not used yet_
 | `niri/config.kdl` | `layout > focus-ring > active-color` | focus ring (ring is off) |
 | `swaylock/config` | `ring-color` | lock ring, idle |
 | `hypr/hyprlock.conf` | `input-field > outer_color` | password box outline, idle |
-| `foot/sakura-noir.ini` | `cursor` (cursor part), `regular5` | cursor, ANSI magenta |
+| `foot/sakura-noir.ini` | `cursor` (cursor part), `regular5`, `flash` (30%) | cursor, ANSI magenta, visual bell |
 | `fuzzel/fuzzel.ini` | `prompt`, `match`, `border` | prompt, matched letters, border |
 | `mako/config` | `border-color` | normal notification border |
 | `waybar/style.css` | active workspace, idle inhibitor on, bluetooth connected | accents |
 | `waybar/config.jsonc` | `clock > calendar > format > months`, `today` (background) | month title, today's date |
 | `sddm/sakura-noir/Main.qml` | `c.pink` | password box outline, hover on session and icons |
 | `joe_omp.json` | os foreground | Arch icon |
+| `waybar/style.css` | `#custom-menu`, arrow and tool hover, `#taskbar button.active` (25%) | Arch button, hovers, focused window icon |
+| `btop/themes/sakura-noir.theme` | `hi_fg`, `upload_end` | shortcut letters, upload graph top |
+| `niri/config.kdl` | `recent-windows > highlight > active-color` | Alt+Tab selection |
 
 ### red `#E8899E`
 | File | Setting | Purpose |
@@ -121,6 +134,9 @@ _not used yet_
 | `waybar/style.css` | urgent workspace, battery critical | alerts |
 | `sddm/sakura-noir/Main.qml` | `c.red` | wrong password, power off hover |
 | `joe_omp.json` | status (exit code > 0), root | failed command, root ⚡ |
+| `waybar/style.css` | `#custom-power:hover` | power button hover |
+| `btop/themes/sakura-noir.theme` | `cpu_end`, `process_end`, `temp_end`, `used_end` | high load / hot / memory full |
+| `niri/config.kdl` | `recent-windows > highlight > urgent-color` | Alt+Tab urgent windows |
 
 ### orange `#EBAA8A`
 | File | Setting | Purpose |
@@ -130,12 +146,14 @@ _not used yet_
 | `waybar/style.css` | battery warning, performance profile | warnings |
 | `sddm/sakura-noir/Main.qml` | `c.orange` | Caps Lock on (outline and label) |
 | `joe_omp.json` | git staging | staged changes |
+| `btop/themes/sakura-noir.theme` | `used_start`, `upload_start` | memory used, upload graph |
 
 ### yellow `#E9CC9C`
 | File | Setting | Purpose |
 |---|---|---|
 | `swaylock/config` | `ring-clear-color` | input cleared |
 | `foot/sakura-noir.ini` | `regular3`, `jump-labels`, `search-box-match` | ANSI yellow, URL jump labels, search match |
+| `btop/themes/sakura-noir.theme` | `cpu_mid`, `process_mid`, `temp_mid` | medium load |
 
 ### green `#A9C48F`
 | File | Setting | Purpose |
@@ -143,11 +161,13 @@ _not used yet_
 | `swaylock/config` | `key-hl-color` | key press flash |
 | `foot/sakura-noir.ini` | `regular2` | ANSI green |
 | `waybar/style.css` | battery charging, power-saver profile | good states |
+| `btop/themes/sakura-noir.theme` | `cpu_start`, `process_start`, `free_end` | low load, free memory |
 
 ### cyan `#94CCC8`
 | File | Setting | Purpose |
 |---|---|---|
 | `foot/sakura-noir.ini` | `regular6` | ANSI cyan |
+| `btop/themes/sakura-noir.theme` | `available_end` | available memory |
 
 ### blue `#9AAEE0`
 | File | Setting | Purpose |
@@ -157,9 +177,12 @@ _not used yet_
 | `foot/sakura-noir.ini` | `regular4`, `urls`, `scrollback-indicator` | ANSI blue, links |
 | `sddm/sakura-noir/Main.qml` | `c.blue` | checking password |
 | `joe_omp.json` | path, session, time, status foreground | path, clock, prompt icon |
+| `btop/themes/sakura-noir.theme` | `temp_start`, `cached_end`, `download_start` | cool, cached memory, download graph |
 
 ### lavender `#C3A8E6`
-_not used yet_
+| File | Setting | Purpose |
+|---|---|---|
+| `btop/themes/sakura-noir.theme` | `proc_misc`, `download_end` | process extras, download graph top |
 
 ## Not from the palette
 

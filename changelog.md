@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `btop/themes/sakura-noir.theme`: btop theme in Sakura Noir (load graphs green -> yellow -> red, box borders like niri);
+- `waybar/menu.sh`: start menu, power, screenshot, clipboard history (cliphist) and emoji (rofimoji) menus in fuzzel; risky power actions ask first;
 - `sddm/sakura-noir/`: SDDM login theme in Sakura Noir, same layout and background as the hyprlock lock screen; click the session name to switch between niri and Plasma; suspend, reboot and power off buttons;
 - `niri/config.kdl`: niri config (KDE layouts, flat mouse, tablet on `DP-3`, KDE-like shortcuts, waybar/mako/swaybg/swayidle/polkit at startup, rounded corners, Catppuccin focus ring), validated with `niri validate`;
 - `waybar/`: bar with niri workspaces, window title, clock, keyboard layout, volume, network, battery, tray;
@@ -47,6 +49,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `waybar/`: vertical bar on the left (8px from the edges like niri gaps): Arch start-menu button, workspaces, click-to-open drawers for open windows and for tools/stats/tray, clock written along the bar, volume/wifi/battery/power always visible, value under each icon; JetBrains Mono Nerd Font Propo so icons center; window title removed;
+- `btop/btop.conf`: Sakura Noir theme, terminal background shows through;
+- `foot/sakura-noir.ini`: visual bell flashes pink instead of yellow;
+- `fuzzel/fuzzel.ini`: `dpi-aware=no`, same size on the laptop panel and the external monitor;
 - `bash/bashrc`: Arch version: stops early for non-interactive shells, no Fedora `/etc/bashrc`, PATH folders only when they exist, plain Sakura Noir prompt until oh-my-posh is installed, shorter missing-tools warning;
 - `bash/bashrc.d/tools.sh`: `BAT_THEME=ansi`, colored man pages through bat, yazi `y` wrapper (cd to the folder yazi quits in);
 - `joe_omp.json`: Catppuccin colors replaced with Sakura Noir;

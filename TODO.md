@@ -17,10 +17,13 @@ Every use of a color is logged in `theme/USAGE.md`.
   - [x] autostart: swaybg, polkit agent, hotkey popup skipped
   - [x] lock screen + idle: hyprlock via `loginctl lock-session`, swayidle, `lock-bg` rebuilds the lock image only when needed
   - [x] own keybinds: Ctrl+Alt+T foot, Mod+E dolphin, Alt+F4 close; vim H/J/K/L kept, lock on Super+Alt+L
-- [x] foot colors: `foot/sakura-noir.ini` included from foot.ini, alpha 0.92, font size 10
-- [x] fuzzel: Sakura Noir, 1px border radius 4, foot as terminal
+- [x] foot colors: `foot/sakura-noir.ini` included from foot.ini, alpha 0.92, font size 10, pink visual bell, padding 4x4
+- [x] fuzzel: Sakura Noir, 1px border radius 4, foot as terminal, `dpi-aware=no` (same size on laptop and monitor)
 - [x] mako: Sakura Noir, border by urgency (low surface2, normal pink, high red + sticky)
 - [x] waybar: floating, Sakura Noir, urgent workspaces red, hover calendar, click actions (pavucontrol, nmtui, bluetui, btop)
+  - [x] vertical bar on the left: Arch start menu, workspaces, open-windows drawer, clock along the spine, tools drawer (screenshot, clipboard, emoji, tray, stats), volume / wifi / battery / power always visible; everything centered (measured)
+  - [x] `waybar/menu.sh`: start, power, screenshot, clipboard (cliphist), emoji (rofimoji) menus in fuzzel; Mod+Alt+V / E / P, Shift+Print
+- [x] Alt+Tab: niri's built-in recent-windows switcher, pink highlight
 - [x] Login screen: SDDM theme `sddm/sakura-noir` (same look as hyprlock, session switch, power buttons), copied to `/usr/share/sddm/themes`, set in `/etc/sddm.conf.d/theme.conf`
   - [ ] re-copy after a wallpaper change (the background is `~/.cache/hyprlock/lock.png`)
 
@@ -56,10 +59,7 @@ Every use of a color is logged in `theme/USAGE.md`.
   - [ ] pick fixed times (`-S` / `-s`) or location (`-l` / `-L`)
   - [ ] start it from niri
   - [ ] optional: waybar toggle
-- [ ] `cliphist`: clipboard history through fuzzel
-  - [ ] install `cliphist`
-  - [ ] start `wl-paste --watch cliphist store` from niri
-  - [ ] keybind (Mod+V): `cliphist list | fuzzel --dmenu | cliphist decode | wl-copy`
+- [x] `cliphist`: clipboard history through fuzzel (`menu.sh clipboard`, Mod+Alt+V)
 
 ## Shell and CLI tools
 
@@ -68,7 +68,7 @@ Every use of a color is logged in `theme/USAGE.md`.
 - [x] oh-my-posh prompt: `oh-my-posh-bin` (AUR), `joe_omp.json` recolored to Sakura Noir and linked
 - [ ] Themes for terminal apps
   - [x] bat: `BAT_THEME=ansi` (follows the foot colors), colored man pages
-  - [ ] btop: Sakura Noir theme, update `btop/btop.conf`, link it
+  - [x] btop: `btop/themes/sakura-noir.theme`, `btop.conf` and theme linked
   - [ ] Neovim: port from Catppuccin to Sakura Noir, link the config
   - [ ] yazi: Sakura Noir flavor (optional)
 
@@ -89,6 +89,10 @@ Every use of a color is logged in `theme/USAGE.md`.
 - [ ] Clean up Fedora leftovers (konsole, dnf paths in `install.sh`)
 - [ ] Update `README.md` for Arch
 - [ ] Merge `arch` into `master` when it's stable
+
+## Fixes to undo later
+
+- [ ] fuzzel broke when resvg went 0.50 -> 0.51 (fuzzel not rebuilt yet): resvg downgraded from the cache; add `IgnorePkg = resvg` to `/etc/pacman.conf`, remove it once fuzzel is newer than 1.15.0-4
 
 ## Later
 

@@ -1,33 +1,69 @@
 // waybar config, ~/.config/waybar is linked to this folder
-// Reference: man waybar, man waybar-<module>   Reload: pkill -SIGUSR2 waybar
+// Reference: man waybar, man waybar-<module>   Restart: pkill waybar; niri msg action spawn -- waybar
+//
+// A book spine on the left edge: icons with the value under them, the clock written
+// along the spine, the active workspace as a bookmark ribbon.
+// Icons are Nerd Font (Font Awesome) glyphs; they look blank in editors without a Nerd Font.
 {
     "layer": "top",
-    "position": "top",
-    "height": 30,
-    "spacing": 2,
-    // floating: 4px from the screen edges, no gap at the bottom (niri adds it)
-    "margin-top": 4,
-    "margin-left": 4,
-    "margin-right": 4,
+    "position": "left",
+    "width": 36,
+    "spacing": 0,
+    // floating on the left: 8px from the screen edges (same as niri gaps), none on the right (niri adds it)
+    "margin-top": 8,
+    "margin-bottom": 8,
+    "margin-left": 8,
 
-    "modules-left": ["niri/workspaces", "niri/window"],
+    "modules-left": ["custom/menu", "niri/workspaces", "group/windows"],
     "modules-center": ["clock"],
-    "modules-right": [
-        "idle_inhibitor", "niri/language", "cpu", "memory",
-        "pulseaudio", "network", "bluetooth", "power-profiles-daemon", "battery", "tray"
-    ],
+    "modules-right": ["group/drawer", "pulseaudio", "network", "battery", "custom/power"],
+
+    // start menu (like KDE's Application Launcher): click = menu.sh in fuzzel,
+    // right click = straight to the app list
+    "custom/menu": {
+        "format": "",
+        "align": 0.5,
+        "tooltip-format": "menu (right click: apps)",
+        "on-click": "~/.config/waybar/menu.sh",
+        "on-click-right": "fuzzel"
+    },
 
     "niri/workspaces": {
         "format": "{index}"
     },
-    "niri/window": {
-        "max-length": 60,
-        "separate-outputs": true
+
+    // open windows in a drawer under the workspaces: click the arrow and their icons
+    // slide out below it. Click an icon to focus it, middle click to close it
+    "group/windows": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 250,
+            "click-to-reveal": true,
+            // true: the icons slide out below the arrow
+            "transition-left-to-right": true
+        },
+        "modules": ["custom/windows-toggle", "wlr/taskbar"]
     },
+    "custom/windows-toggle": {
+        "format": "",
+        "align": 0.5,
+        "tooltip-format": "click to show or hide open windows"
+    },
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 18,
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "all-outputs": false
+    },
+
     // hover: calendar. scroll: change month, middle click: back to today,
     // right click: month / year view
     "clock": {
         "format": "{:%a %d %b  %H:%M}",
+        // read like an English book spine: turned 90° clockwise, top to bottom
+        "rotate": 90,
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
             "mode": "month",
@@ -60,36 +96,43 @@
         "format": "{short}"
     },
     "cpu": {
-        "format": " {usage}%",
+        "format": "\n<span size='9pt'>{usage}</span>",
+        "justify": "center",
         "interval": 5,
+        "tooltip-format": "CPU {usage}%",
         "on-click": "foot -e btop"
     },
     "memory": {
-        "format": " {percentage}%",
+        "format": "\n<span size='9pt'>{percentage}</span>",
+        "justify": "center",
         "interval": 5,
-        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB",
+        "tooltip-format": "RAM {used:0.1f} / {total:0.1f} GiB",
         "on-click": "foot -e btop"
     },
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": " mute",
+        "format": "{icon}\n<span size='9pt'>{volume}</span>",
+        "format-muted": "",
         "format-icons": { "default": ["", "", ""] },
+        "justify": "center",
+        "tooltip-format": "{desc}  {volume}%",
         "on-click": "pavucontrol",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "scroll-step": 5
     },
     "network": {
-        "format-wifi": " {essid}",
-        "format-ethernet": " wired",
-        "format-disconnected": " offline",
-        "tooltip-format": "{ifname}  {ipaddr}  {signalStrength}%",
+        "format-wifi": "",
+        "format-ethernet": "",
+        "format-disconnected": "",
+        "tooltip-format": "{essid}  {ifname}  {ipaddr}  {signalStrength}%",
+        "tooltip-format-disconnected": "offline",
         "on-click": "foot -e nmtui connect"
     },
     "bluetooth": {
         "format": "",
         "format-off": "",
         "format-disabled": "",
-        "format-connected": " {device_alias}",
+        "format-connected": "",
+        "tooltip-format": "bluetooth {status}",
         "tooltip-format-connected": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}",
         "on-click": "foot -e bluetui"
@@ -106,13 +149,64 @@
     },
     "battery": {
         "states": { "warning": 25, "critical": 10 },
-        "format": "{icon} {capacity}%",
-        "format-charging": " {capacity}%",
-        "format-plugged": " {capacity}%",
+        "format": "{icon}\n<span size='9pt'>{capacity}</span>",
+        "format-charging": "\n<span size='9pt'>{capacity}</span>",
+        "format-plugged": "\n<span size='9pt'>{capacity}</span>",
         "format-icons": ["", "", "", "", ""],
-        "tooltip-format": "{timeTo}"
+        "justify": "center",
+        "tooltip-format": "{capacity}%  {timeTo}"
+    },
+    // always visible: volume, wifi, battery. Everything else sits in a drawer:
+    // click the arrow and it slides out above it, click again to hide it
+    "group/drawer": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 250,
+            "click-to-reveal": true,
+            // false: the icons slide out above the arrow
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/tray-toggle",
+            "custom/screenshot", "custom/clipboard", "custom/emoji",
+            "idle_inhibitor", "niri/language", "cpu", "memory",
+            "bluetooth", "power-profiles-daemon", "tray"
+        ]
+    },
+    "custom/tray-toggle": {
+        "format": "",
+        "align": 0.5,
+        "tooltip-format": "click to show or hide the rest"
+    },
+    // quick tools in the drawer, all handled by menu.sh (also on Mod+Alt keys in niri)
+    "custom/screenshot": {
+        "format": "",
+        "align": 0.5,
+        "tooltip-format": "screenshot (right click: region now)",
+        "on-click": "~/.config/waybar/menu.sh screenshot",
+        "on-click-right": "niri msg action screenshot"
+    },
+    "custom/clipboard": {
+        "format": "",
+        "align": 0.5,
+        "tooltip-format": "clipboard history",
+        "on-click": "~/.config/waybar/menu.sh clipboard"
+    },
+    "custom/emoji": {
+        "format": "",
+        "align": 0.5,
+        "tooltip-format": "emoji",
+        "on-click": "~/.config/waybar/menu.sh emoji"
+    },
+    // always visible at the very bottom
+    "custom/power": {
+        "format": "",
+        "align": 0.5,
+        "tooltip-format": "power",
+        "on-click": "~/.config/waybar/menu.sh power"
     },
     "tray": {
+        "icon-size": 16,
         "spacing": 8
     }
 }

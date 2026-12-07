@@ -1,0 +1,55 @@
+# Sakura Noir for btop, see theme/palette.json
+# Linked to ~/.config/btop/themes/sakura-noir.theme, chosen with color_theme in btop.conf
+# Gradients go from low to high (start, mid, end); an empty mid is filled in by btop.
+
+# background (only drawn when theme_background = true) and text
+theme[main_bg]="#16131F"
+theme[main_fg]="#F0D9E4"
+theme[title]="#F0D9E4"
+theme[hi_fg]="#E8A6C8"
+theme[selected_bg]="#4A3F4B"
+theme[selected_fg]="#F0D9E4"
+theme[inactive_fg]="#806C79"
+theme[graph_text]="#C1A0AC"
+theme[meter_bg]="#342B38"
+theme[proc_misc]="#C3A8E6"
+
+# box borders, same as niri/waybar borders
+theme[cpu_box]="#4A3F4B"
+theme[mem_box]="#4A3F4B"
+theme[net_box]="#4A3F4B"
+theme[proc_box]="#4A3F4B"
+theme[div_line]="#4A3F4B"
+
+# load: green -> yellow -> red
+theme[cpu_start]="#A9C48F"
+theme[cpu_mid]="#E9CC9C"
+theme[cpu_end]="#E8899E"
+theme[process_start]="#A9C48F"
+theme[process_mid]="#E9CC9C"
+theme[process_end]="#E8899E"
+theme[temp_start]="#9AAEE0"
+theme[temp_mid]="#E9CC9C"
+theme[temp_end]="#E8899E"
+
+# memory
+theme[used_start]="#EBAA8A"
+theme[used_mid]=""
+theme[used_end]="#E8899E"
+theme[free_start]="#4A3F4B"
+theme[free_mid]=""
+theme[free_end]="#A9C48F"
+theme[cached_start]="#4A3F4B"
+theme[cached_mid]=""
+theme[cached_end]="#9AAEE0"
+theme[available_start]="#4A3F4B"
+theme[available_mid]=""
+theme[available_end]="#94CCC8"
+
+# network
+theme[download_start]="#9AAEE0"
+theme[download_mid]=""
+theme[download_end]="#C3A8E6"
+theme[upload_start]="#EBAA8A"
+theme[upload_mid]=""
+theme[upload_end]="#E8A6C8"
